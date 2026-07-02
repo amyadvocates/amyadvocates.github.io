@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Ask for Adjustments — Worksheet | Neurodiversity Works</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --white: #FFFFFF;
+      --text: #1F3D37;
+      --heading: #222C93;
+      --accent: #5400FF;
+      --lavender: #C6C1D2;
+      --teal: #3A6A70;
+      --warm: #D8CBB8;
+      --border: #B8B3C4;
+      --card-bg: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Accessibility ─────────────────────────────── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute; top: -60px; left: 16px;
+      background: var(--accent); color: #fff;
+      padding: 10px 18px; border-radius: 6px;
+      font-weight: 700; text-decoration: none; z-index: 9999;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* ── Header ───────────────────────────────────── */
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e8e4f0;
+      color: #111;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .brand { font-size: 1.05rem; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+    .brand em { color: #5400FF; font-style: italic; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: #555; margin-top: 2px; font-weight: 400; }
+    .workshop-tag {
+      font-size: 0.82rem; color: #5400FF;
+      border: 1px solid #5400FF;
+      padding: 4px 10px; border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ── Progress ─────────────────────────────────── */
+    .progress-track {
+      height: 5px; background: var(--lavender);
+    }
+    .progress-fill {
+      height: 5px; background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .progress-row {
+      background: var(--white);
+      border-bottom: 1px solid var(--lavender);
+      padding: 8px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .progress-page-name { font-size: 0.85rem; font-weight: 700; color: var(--heading); }
+    .progress-count { font-size: 0.82rem; color: var(--teal); }
+
+    /* ── Main / pages ─────────────────────────────── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 22px 110px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Page header ──────────────────────────────── */
+    .page-header {
+      margin-bottom: 26px;
+      padding-bottom: 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .part-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--heading); line-height: 1.2;
+    }
+    .page-intro {
+      margin-top: 8px; font-size: 0.94rem; color: var(--text);
+    }
+
+    h2 { font-size: 1.1rem; color: var(--heading); margin: 22px 0 10px; }
+    h3 { font-size: 0.96rem; font-weight: 700; color: var(--text); margin: 14px 0 6px; }
+
+    /* ── Boxes ────────────────────────────────────── */
+    .info-box {
+      background: var(--white);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.91rem;
+    }
+    .info-box p + p { margin-top: 6px; }
+
+    .quote-box {
+      background: #EDE9F6;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-style: italic;
+      font-size: 0.91rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .legal-note {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: var(--teal);
+      margin: 14px 0;
+    }
+
+    .warning-box {
+      background: #FFF5F5;
+      border: 2px solid #B71C1C;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.89rem;
+    }
+    .warning-box strong { color: #B71C1C; }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--lavender));
+      border-radius: 2px;
+      margin: 24px 0;
+    }
+
+    /* ── Radio / checkbox choices ─────────────────── */
+    .choice-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .choice-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.91rem;
+      line-height: 1.45;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .choice-label:hover { border-color: var(--accent); background: var(--white); }
+    .choice-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 18px; height: 18px;
+      accent-color: var(--accent);
+    }
+    .choice-label:has(input:checked) {
+      border-color: var(--accent); background: var(--white);
+    }
+    .choice-label:has(input:checked) span { font-weight: 600; }
+
+    /* ── Checklist ────────────────────────────────── */
+    .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .check-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; font-size: 0.91rem; padding: 7px 0;
+      border-bottom: 1px solid var(--lavender);
+    }
+    .checklist li:last-child .check-label { border-bottom: none; }
+    .check-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 18px; height: 18px; accent-color: var(--accent);
+    }
+
+    /* ── Textarea / text input ────────────────────── */
+    .field { margin: 16px 0; }
+    .field-label {
+      display: block; font-weight: 700; font-size: 0.91rem;
+      margin-bottom: 5px; color: var(--text);
+    }
+    .field-hint {
+      font-size: 0.82rem; color: var(--teal);
+      margin-bottom: 6px; font-style: italic;
+    }
+    textarea, input[type="text"] {
+      width: 100%; padding: 10px 13px;
+      border: 2px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.91rem; color: var(--text);
+      background: var(--white); resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 70px; }
+
+    /* ── Route / barrier→change cards ─────────────── */
+    .route-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; margin: 8px 0;
+    }
+    .route-title { font-weight: 700; color: var(--heading); font-size: 0.93rem; margin-bottom: 4px; }
+    .route-desc { font-size: 0.86rem; color: var(--text); line-height: 1.5; }
+
+    /* ── Outcome list (cover) ─────────────────────── */
+    .outcome-list { display: flex; flex-direction: column; gap: 0; }
+    .outcome-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--lavender);
+      font-size: 0.91rem;
+    }
+    .outcome-item:last-child { border-bottom: none; }
+    .outcome-num {
+      flex-shrink: 0; width: 24px; height: 24px;
+      background: var(--accent); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700;
+    }
+
+    /* ── 3-column pillar ──────────────────────────── */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 500px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-align: center;
+    }
+    .pillar-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+    .pillar-title { font-weight: 700; font-size: 0.9rem; color: var(--heading); }
+    .pillar-desc { font-size: 0.8rem; color: var(--teal); margin-top: 4px; }
+
+    /* ── Compact reference list ───────────────────── */
+    .ref-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+    .ref-list li { font-size: 0.87rem; padding: 6px 0; border-bottom: 1px solid var(--lavender); }
+    .ref-list li:last-child { border-bottom: none; }
+    .ref-list strong { color: var(--heading); }
+
+    /* ── Nav bar ──────────────────────────────────── */
+    .nav-bar {
+      position: fixed; bottom: 34px; left: 0; right: 0;
+      background: var(--white);
+      border-top: 2px solid var(--lavender);
+      border-bottom: 1px solid var(--lavender);
+      padding: 12px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; z-index: 100;
+    }
+    .btn {
+      padding: 11px 22px; border: none; border-radius: 8px;
+      font-family: inherit; font-size: 0.91rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #4400cc; }
+    .btn-secondary {
+      background: var(--bg); color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.38; cursor: default; }
+    .nav-count { font-size: 0.84rem; color: var(--teal); font-weight: 700; }
+
+    /* ── Print ────────────────────────────────────── */
+    @media print {
+      .nav-bar, .progress-track, .progress-row, .skip-link, .save-prompt, footer { display: none !important; }
+      .page { display: block !important; page-break-after: always; break-after: page; }
+      .page:last-of-type { page-break-after: avoid; break-after: avoid; }
+      main { padding: 16px 24px 24px; max-width: 100%; }
+      body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      textarea, input[type="text"] { border: 1px solid #B8B3C4 !important; background: white !important; }
+      .choice-label, .check-label { border: 1px solid #B8B3C4 !important; }
+      a[href]::after { content: none !important; }
+    }
+
+    /* ── Save prompt (last page only) ──────────────── */
+    .save-prompt {
+      margin-top: 28px;
+      padding: 20px 22px;
+      background: var(--white);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .save-prompt p {
+      font-size: 0.91rem;
+      color: var(--text);
+      margin: 0;
+      flex: 1;
+    }
+    .save-prompt p strong { color: var(--heading); }
+    .btn-pdf {
+      padding: 12px 22px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-pdf:hover { background: #4400cc; }
+    .btn-pdf:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to worksheet content</a>
+
+<header>
+  <div class="header-left">
+    <img src="../assets/NDW%20Logo%20Vector%20Small%20Purple.png" width="42" alt="Neurodiversity Works logo" style="display:block;flex-shrink:0;height:auto;">
+    <div>
+      <div class="brand">Neurodiversity <em>Works</em></div>
+      <div class="brand-sub">How to Ask for Adjustments</div>
+    </div>
+  </div>
+  <div class="workshop-tag">Workshop Worksheet</div>
+</header>
+
+<div class="progress-track" role="progressbar" aria-label="Worksheet progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+  <div class="progress-fill" id="progressFill" style="width:0%"></div>
+</div>
+
+<div class="progress-row">
+  <span class="progress-page-name" id="pageName" aria-live="polite" aria-atomic="true">Introduction</span>
+  <span class="progress-count" id="pageCount">Page 1 of 8</span>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 0 · INTRODUCTION
+  ════════════════════════════════════════════════ -->
+  <section class="page active" id="p0" aria-label="Introduction">
+    <div class="page-header">
+      <p class="part-tag">Workshop Worksheet</p>
+      <h1>How to Ask for Adjustments</h1>
+      <p class="page-intro">A step-by-step guide to identify a workplace barrier, match it to a fitting adjustment, and build a request someone can actually act on.</p>
+    </div>
+
+    <div class="info-box">
+      <p>This worksheet follows the "How to Ask for Adjustments at Work" workshop. Work through it at your own pace — pause, reflect, and return at any time.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">By the end, you will have:</h2>
+      <div class="outcome-list">
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">1</div><span>Identified one specific workplace barrier</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">2</div><span>Matched an adjustment idea to that barrier</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">3</div><span>Chosen how you want to communicate, and how you'll open the conversation</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">4</div><span>Built a complete request: situation, barrier, change, benefit and review</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">5</div><span>Chosen who to approach, and a concrete next step</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:0.88rem;margin-top:14px;">You don't need a perfect solution, a formal diagnosis, or the "right" words — just one real barrier to work through. Have your notes ready, and use <strong>Next</strong> to move through the worksheet.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 1 · FIND YOUR BARRIER
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p1" aria-label="Find your barrier">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Find your barrier</h1>
+      <p class="page-intro">Zoom in past "I find work overwhelming" — get specific about where it happens, what makes it harder, and what it costs you.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="situation">1. Where and when does the difficulty happen?</label>
+      <p class="field-hint">e.g. during unstructured meetings, when priorities change, in a noisy workspace…</p>
+      <textarea id="situation" rows="3" placeholder="It tends to happen when… during…"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="barrier">2. What feature of that situation makes it harder? (the barrier)</label>
+      <p class="field-hint">Template: "When ______ happens, it becomes difficult to ______." Describe what's happening, not a judgement about yourself.</p>
+      <textarea id="barrier" rows="3" placeholder="When… happens, it becomes difficult to…"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="impact">3. What's the impact — on the work, on your health or energy, or on both?</label>
+      <p class="field-hint">You don't have to justify your wellbeing only in terms of productivity — the cost of compensating counts on its own.</p>
+      <textarea id="impact" rows="3" placeholder="On the work… On my health or energy…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 2 · MATCH THE ADJUSTMENT
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p2" aria-label="Match the adjustment">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Match the adjustment to the barrier</h1>
+      <p class="page-intro">Not "what do people with my condition normally get" — but "what change would reduce this specific barrier?"</p>
+    </div>
+
+    <div class="info-box">
+      <p><strong>A few examples, as illustrations:</strong> Unclear priorities → confirming changes in writing. Sensory input → a quieter space or noise-cancelling headphones. Sudden changes → advance notice. Processing and responding at once → a delayed response window. Isolation → a named mentor or regular check-in.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="adjustment-idea">My adjustment idea:</label>
+      <textarea id="adjustment-idea" rows="3" placeholder="What change would reduce or remove the barrier you named?"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="trial-idea">Not sure it's right? Would a trial help — what would you propose, and for how long?</label>
+      <p class="field-hint">e.g. "Could we try this for three weeks and then review?" A trial doesn't have to stay temporary — it's just a way to test what works.</p>
+      <textarea id="trial-idea" rows="3" placeholder="Could we try… for… and then review?"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 3 · PREPARE TO COMMUNICATE
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p3" aria-label="Prepare to communicate">
+    <div class="page-header">
+      <p class="part-tag">Part Two: Prepare to Communicate</p>
+      <h1>Choose your conditions, and your opener</h1>
+      <p class="page-intro">The conversation itself may need access support — decide what would help before you decide exactly what to say.</p>
+    </div>
+
+    <fieldset style="border:none;padding:0;">
+      <legend style="font-size:0.93rem;font-weight:700;color:var(--text);margin-bottom:10px;">I would communicate better:</legend>
+      <div class="choice-group">
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="writing">
+          <span>In writing</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="meeting">
+          <span>In a scheduled meeting</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="both">
+          <span>A mix — writing first, then a conversation</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <h2>What support would help?</h2>
+    <ul class="checklist" aria-label="Communication support checklist">
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="advance"><span>Sending my main points in advance</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="notes"><span>Having notes or a script with me</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="someone"><span>Bringing someone with me</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="processing"><span>Knowing I can ask for processing time</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="pause"><span>Knowing I can pause if I become overloaded</span></label></li>
+    </ul>
+
+    <div class="field" style="margin-top:16px;">
+      <label class="field-label" for="opener">My opener:</label>
+      <p class="field-hint">e.g. "Could we arrange time to discuss a workplace barrier and possible adjustment?" or "I've noticed something in the way the work is organised that's making part of my role harder. Could we talk it through?"</p>
+      <textarea id="opener" rows="3" placeholder="Could we arrange some time to discuss…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 4 · BUILD YOUR REQUEST
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p4" aria-label="Build your request">
+    <div class="page-header">
+      <p class="part-tag">Part Three: Build the Request</p>
+      <h1>From barrier to better work</h1>
+      <p class="page-intro">Five prompts turn your thinking into a request someone can act on. Share the pattern declaratively ("I have noticed…", "I work best when…"), then ask directly.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="req-situation">"I have noticed that when ______, it becomes difficult to ______."</label>
+      <textarea id="req-situation" rows="2" placeholder="I have noticed that when… it becomes difficult to…"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-affects">"This affects ______."</label>
+      <input type="text" id="req-affects" placeholder="This affects…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-ask">"I am asking for ______."</label>
+      <input type="text" id="req-ask" placeholder="I am asking for…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-benefit">"This would help by ______."</label>
+      <input type="text" id="req-benefit" placeholder="This would help by…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-review">"Could we implement or trial this and review it on ______?"</label>
+      <input type="text" id="req-review" placeholder="Could we implement or trial this and review it on…">
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 5 · WHAT TO SHARE, AND WHO WITH
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p5" aria-label="What to share, and who with">
+    <div class="page-header">
+      <p class="part-tag">Part Four: Know the Landscape</p>
+      <h1>What to share, and who with</h1>
+      <p class="page-intro">There's no single right amount to disclose, and no single right person to approach — it depends on your workplace and your situation.</p>
+    </div>
+
+    <fieldset style="border:none;padding:0;">
+      <legend style="font-size:0.93rem;font-weight:700;color:var(--text);margin-bottom:10px;">Right now, I feel comfortable:</legend>
+      <div class="choice-group">
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="impact-only">
+          <span>Describing the barrier and its impact without naming a condition</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="condition-broad">
+          <span>Mentioning a condition or neurodivergence broadly</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="diagnosis">
+          <span>Naming a specific diagnosis</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="formal">
+          <span>Sharing relevant supporting information requested through a formal process</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <ul class="ref-list" aria-label="Possible routes">
+      <li><strong>Manager</strong> — the most direct route for a day-to-day change.</li>
+      <li><strong>HR / People team</strong> — for a formal process, or if you don't feel safe going to your manager alone.</li>
+      <li><strong>Occupational or workplace health</strong> — can assess impact and suggest adjustments.</li>
+      <li><strong>Union rep or workplace advocate</strong> — can help you prepare or come with you.</li>
+      <li><strong>Disability-employment programme / specialist provider</strong> — where available.</li>
+    </ul>
+
+    <div class="field">
+      <label class="field-label" for="primary-route">My primary route:</label>
+      <input type="text" id="primary-route" placeholder="e.g. My manager / HR / Union representative…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="backup-route">My backup route:</label>
+      <input type="text" id="backup-route" placeholder="e.g. If that doesn't work, I will…">
+    </div>
+
+    <div class="legal-note" role="note">
+      General information only, not legal advice. UK/Australia: "reasonable adjustment." US/EU: "reasonable accommodation." Legal tests and evidence requirements differ by country — check local guidance for where you work.
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 6 · HANDLE THE RESPONSE
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p6" aria-label="Handle the response">
+    <div class="page-header">
+      <p class="part-tag">Part Five: Handle the Response</p>
+      <h1>Handle the response</h1>
+      <p class="page-intro">This isn't an exam in self-advocacy — it's a shared process. Some useful lines for different responses:</p>
+    </div>
+
+    <ul class="ref-list" aria-label="Useful phrases for handling the conversation">
+      <li><strong>If misunderstood:</strong> "I don't think I've explained that clearly yet — could I try again in a different way?"</li>
+      <li><strong>If you need time:</strong> "I need some time to process that before I respond. Could you send it in writing?"</li>
+      <li><strong>If they suggest an alternative:</strong> "Does this address the same barrier?" — an alternative that's convenient for the organisation but doesn't reduce the disadvantage isn't an effective solution.</li>
+      <li><strong>If they say no:</strong> "What's the specific concern?" · "Is there another way to address the same barrier?" · "Could we try it temporarily?" · "Could you confirm the decision and reasons in writing?"</li>
+    </ul>
+
+    <div class="warning-box" role="note">
+      <strong>If it stalls:</strong> if the organisation refuses to engage, repeatedly fails to implement agreed support, or you believe you're experiencing disability discrimination, get advice relevant to where you work — a union, disability rights or employment service, workplace advocate, or employment lawyer.
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 7 · MAKE IT STICK & NEXT STEP
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p7" aria-label="Make it stick and your next step">
+    <div class="page-header">
+      <p class="part-tag">Part Six: Make It Stick</p>
+      <h1>Confirm it, then take your next step</h1>
+      <p class="page-intro">A supportive response is not yet an adjustment — confirm the action, the owner, and the review point.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Before you leave the conversation, confirm: What exactly will happen? Who will make it happen? When will it begin? What happens in exceptions or urgent situations? When will it be reviewed?</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="next-step">My next step is:</label>
+      <p class="field-hint">Make it specific enough that you'll know when you've done it — e.g. "Draft a three-sentence email asking for a private meeting."</p>
+      <textarea id="next-step" rows="3" placeholder="Write your specific next step here…"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="what-i-need">Before I do it, I need:</label>
+      <textarea id="what-i-need" rows="2" placeholder="Write what you need before you can take this step…"></textarea>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🎯</span>
+        <div class="pillar-title">Barrier</div>
+        <p class="pillar-desc">Start with the barrier, not only the diagnosis.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🗣️</span>
+        <div class="pillar-title">Request</div>
+        <p class="pillar-desc">Share the pattern clearly, then ask directly.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🔁</span>
+        <div class="pillar-title">Review</div>
+        <p class="pillar-desc">Confirm the action, the owner, and the review point.</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.91rem;font-style:italic;color:var(--text);margin-top:20px;padding:14px 0;border-top:1px solid var(--lavender);">Needs can change with your role, environment, health or capacity. That doesn't mean the original request was wrong — accessibility may need to be revisited.</p>
+
+    <div class="legal-note" role="note" style="margin-top:10px;">
+      This workshop provides general educational information, not legal advice. Seek appropriate local advice if you are facing dismissal, disciplinary action, serious discrimination, retaliation or an urgent risk to your health or safety.
+    </div>
+
+    <div class="save-prompt" role="complementary" aria-label="Save your worksheet">
+      <p><strong>Save your completed worksheet as a PDF.</strong> Your answers will be included — open your browser's Print dialog, choose "Save as PDF", and keep a copy for reference.</p>
+      <button class="btn-pdf" onclick="window.print()" aria-label="Save worksheet as PDF">⬇ Save as PDF</button>
+    </div>
+
+    <div style="margin-top:14px; text-align:center;">
+      <button class="btn btn-secondary" id="resetBtn" onclick="resetAnswers()" aria-label="Clear all worksheet answers">Reset answers</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Navigation -->
+<nav class="nav-bar" aria-label="Worksheet navigation">
+  <button class="btn btn-secondary" id="prevBtn" onclick="changePage(-1)" aria-label="Go to previous page" disabled>← Back</button>
+  <span class="nav-count" aria-hidden="true" id="navCount">1 / 8</span>
+  <button class="btn btn-primary" id="nextBtn" aria-label="Go to next page">Next →</button>
+</nav>
+
+<script>
+  const PAGES = 8;
+  const PAGE_NAMES = [
+    "Introduction",
+    "Find Your Barrier",
+    "Match the Adjustment",
+    "Prepare to Communicate",
+    "Build Your Request",
+    "What to Share & Who With",
+    "Handle the Response",
+    "Make It Stick"
+  ];
+
+  let cur = 0;
+
+  function changePage(dir) {
+    document.getElementById('p' + cur).classList.remove('active');
+    cur = Math.max(0, Math.min(PAGES - 1, cur + dir));
+    document.getElementById('p' + cur).classList.add('active');
+    sync();
+    const main = document.getElementById('main');
+    main.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function sync() {
+    const pct = Math.round((cur / (PAGES - 1)) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressBar').setAttribute('aria-valuenow', pct);
+    document.getElementById('pageName').textContent = PAGE_NAMES[cur];
+    document.getElementById('pageCount').textContent = 'Page ' + (cur + 1) + ' of ' + PAGES;
+    document.getElementById('navCount').textContent = (cur + 1) + ' / ' + PAGES;
+    document.getElementById('prevBtn').disabled = cur === 0;
+
+    const next = document.getElementById('nextBtn');
+    if (cur === PAGES - 1) {
+      next.textContent = '⬇ Save as PDF';
+      next.setAttribute('aria-label', 'Save worksheet as PDF');
+      next.onclick = () => window.print();
+      next.disabled = false;
+      next.style.background = 'var(--accent)';
+    } else {
+      next.textContent = 'Next →';
+      next.setAttribute('aria-label', 'Go to next page');
+      next.onclick = () => changePage(1);
+      next.disabled = false;
+      next.style.background = '';
+    }
+  }
+
+  // Initialise next button onclick
+  document.getElementById('nextBtn').onclick = () => changePage(1);
+
+  // Arrow key navigation (not when typing in inputs)
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && cur < PAGES - 1) changePage(1);
+    if (e.key === 'ArrowLeft' && cur > 0) changePage(-1);
+    if (e.key === 'p' && (e.ctrlKey || e.metaKey)) { /* let browser handle */ }
+  });
+
+  // ── Autosave / restore (so answers survive a refresh or closed tab) ──
+  const STORAGE_KEY = 'ndw-ask-for-adjustments-worksheet';
+
+  function saveProgress() {
+    const data = { page: cur, fields: {} };
+    document.querySelectorAll('main input, main textarea').forEach(el => {
+      if (!el.name && !el.id) return;
+      const key = el.name || el.id;
+      if (el.type === 'radio') {
+        if (el.checked) data.fields[key] = el.value;
+      } else if (el.type === 'checkbox') {
+        if (!data.fields[key]) data.fields[key] = [];
+        if (el.checked) data.fields[key].push(el.value);
+      } else {
+        data.fields[el.id || el.name] = el.value;
+      }
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function restoreProgress() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return; }
+    if (!data) return;
+
+    document.querySelectorAll('main input, main textarea').forEach(el => {
+      const key = el.name || el.id;
+      if (!key || !(key in data.fields)) return;
+      const val = data.fields[key];
+      if (el.type === 'radio') {
+        el.checked = (el.value === val);
+      } else if (el.type === 'checkbox') {
+        el.checked = Array.isArray(val) && val.includes(el.value);
+      } else {
+        el.value = val;
+      }
+    });
+
+    if (typeof data.page === 'number' && data.page >= 0 && data.page < PAGES) {
+      document.getElementById('p' + cur).classList.remove('active');
+      cur = data.page;
+      document.getElementById('p' + cur).classList.add('active');
+    }
+  }
+
+  document.addEventListener('input', saveProgress);
+  document.addEventListener('change', saveProgress);
+
+  function resetAnswers() {
+    if (!confirm('Clear all your answers on this worksheet? This can\'t be undone.')) return;
+
+    document.querySelectorAll('main input, main textarea').forEach(el => {
+      if (el.type === 'radio' || el.type === 'checkbox') {
+        el.checked = false;
+      } else {
+        el.value = '';
+      }
+    });
+
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+
+    document.getElementById('p' + cur).classList.remove('active');
+    cur = 0;
+    document.getElementById('p' + cur).classList.add('active');
+    sync();
+    document.getElementById('main').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  restoreProgress();
+  sync();
+</script>
+
+<footer style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 24px;font-size:0.75rem;color:#777;border-top:1px solid #e8e4f0;background:#fff;z-index:99;">
+  &copy; <script>document.write(new Date().getFullYear())</script> <a href="https://www.skool.com/neurodiversityworks/about" target="_blank" rel="noopener noreferrer" style="color:#5400FF;text-decoration:none;font-weight:600;">Neurodiversity Works</a>. All rights reserved.
+</footer>
+</body>
+</html>
