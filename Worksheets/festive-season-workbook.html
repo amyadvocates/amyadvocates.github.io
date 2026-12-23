@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FDF6EF">
+  <meta name="description" content="A gentle companion for neurodivergent adults: a little space to understand your needs and explore what might make the festive season work better for you.">
+  <title>The festive season, on your own terms | Neurodiversity Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face{font-family:"Fraunces";src:url("../assets/fonts/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+    :root{color-scheme:light;--display:"Fraunces",Georgia,serif;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+      --cream:#FDF6EF;--paper:#FFFDFA;--purple:#3B0CA3;--ink:#26105C;--muted:#54447D;--lav:#E7DAFF;--lav-mid:#CDB6FA;--coral:#FF4530;--yellow:#F7B92B;--edge:#8672B8;--soft:#E3D5F5}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{background:var(--cream);color:var(--ink);font:1.0625rem/1.65 var(--sans);overflow-x:clip}
+    button,input,textarea{font:inherit;color:inherit}
+    h1,h2,h3,h4,legend,.serif,summary{font-family:var(--display);font-variation-settings:"SOFT" 100;line-height:1.2;color:var(--purple);text-wrap:balance}
+    h2{font-weight:700;font-size:clamp(1.85rem,5vw,2.6rem);letter-spacing:-.015em}
+    h3{font-weight:650;font-size:clamp(1.4rem,3.6vw,1.75rem)}
+    a{color:var(--purple)}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+    .wrap{width:min(1060px,100% - 40px);margin-inline:auto}
+    .skip{position:absolute;top:-80px;left:16px;background:var(--purple);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;z-index:9}
+    .skip:focus{top:12px}
+    .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .opt{font-weight:400;color:var(--muted);font-family:var(--sans);font-size:.95rem}
+
+    header{background:#fff}
+    .bar{display:flex;align-items:center;gap:12px;padding-block:12px}
+    .bar img{width:38px;height:auto}
+    .bar p{font-weight:700;line-height:1.2}
+
+    .hero{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,64px)}
+    .hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:center}
+    h1{font-weight:750;font-size:clamp(2.35rem,6vw,3.9rem);line-height:1.04;letter-spacing:-.02em}
+    .lead{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:clamp(1.15rem,2.4vw,1.35rem);line-height:1.45;margin:20px 0 14px;max-width:30em}
+    .hero-top p:last-child{max-width:34em}
+    .scene{display:block;width:100%;height:auto}
+    .ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+    .ways a{display:block;height:100%;background:var(--paper);border:2px solid var(--soft);border-radius:26px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+    .ways li:nth-child(2) a{border-radius:30px 24px 32px 22px}
+    .ways a:hover{border-color:var(--purple)}
+    .ways strong{display:block;font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:1.25rem;line-height:1.25;color:var(--purple);margin-bottom:6px;text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:1px;text-underline-offset:5px}
+
+    .private{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;margin-bottom:clamp(40px,6vw,72px);max-width:760px}
+    .private h2{font-size:1.25rem;font-weight:650;letter-spacing:0;margin-bottom:4px}
+    .private p{font-size:1rem}
+    .private p+p{margin-top:8px}
+    .switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:8px;font-weight:600;font-size:1rem;cursor:pointer}
+
+    section.part{padding-block:clamp(44px,7vw,88px)}
+    .intro{max-width:42em;margin-top:14px}
+    .intro p+p{margin-top:12px}
+    #understanding{background:var(--paper);border-radius:48px 48px 0 0}
+    #help{background:var(--lav);border-radius:0}
+    #kindness{background:var(--cream)}
+
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:32px}
+    fieldset{border:0}
+    legend{font-weight:650;font-size:1.35rem;margin-bottom:14px;padding:0}
+    @media(min-width:760px){.pair legend{min-height:2.4em;display:flex;align-items:flex-end}}
+    .ticks{display:grid;gap:10px}
+    .tick{display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 16px;background:#fff;border:2px solid var(--soft);border-radius:18px;line-height:1.35;cursor:pointer}
+    .tick:hover{border-color:var(--edge)}
+    input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--edge);border-radius:9px;background:#fff;display:grid;place-content:center;cursor:pointer}
+    input[type=checkbox]:checked{background:var(--purple);border-color:var(--purple)}
+    input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+    .tick:has(:checked){background:var(--lav);border-color:var(--purple)}
+    .tick:has(:focus-visible){outline:3px solid var(--purple);outline-offset:3px}
+    .tick :focus-visible{outline:none}
+    textarea{display:block;width:100%;padding:14px 16px;background:#fff;border:2px solid var(--edge);border-radius:18px;line-height:1.6;resize:vertical}
+    textarea:focus-visible{border-radius:18px}
+    .else{margin-top:32px;max-width:760px}
+    .else label{display:block;font-weight:600;margin-bottom:8px}
+    .notice{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:1.3rem;line-height:1.4;color:var(--purple);margin-top:28px}
+
+    .needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px;align-items:start}
+    .needs>div{display:grid;gap:14px}
+    .need{background:var(--paper);border-radius:24px}
+    summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;font-weight:650;font-size:1.2rem}
+    summary::-webkit-details-marker{display:none}
+    summary>span:nth-last-child(2){flex:1}
+    .need summary{padding:14px 20px 14px 16px;min-height:76px;border-radius:24px}
+    .need summary:focus-visible{border-radius:24px}
+    summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+    .ico{flex:none;width:46px;height:46px;fill:none;stroke:var(--purple);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .ico .f{fill:var(--lav)}
+    .pm{flex:none;position:relative;width:20px;height:20px}
+    .pm::before,.pm::after{content:"";position:absolute;left:1px;right:1px;top:8.5px;height:3px;border-radius:3px;background:var(--purple)}
+    .pm::after{transform:rotate(90deg)}
+    details[open]>summary .pm::after{display:none}
+    .need-body{padding:2px 22px 22px}
+    .need-body>label{display:block;font-weight:600;margin:18px 0 8px}
+
+    .words{margin-top:clamp(48px,6vw,72px)}
+    .says{list-style:none;margin-top:24px;background:var(--paper);border-radius:32px 26px 34px 28px;padding:6px clamp(20px,4vw,36px)}
+    .say{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:20px 0}
+    .say+.say{border-top:2px dashed var(--lav-mid)}
+    .say h4{font-weight:650;font-size:1.35rem;line-height:1.3}
+    .say p{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:1.15rem;line-height:1.45;grid-column:2;text-wrap:pretty}
+    .say h4{grid-column:2}
+    .say h4 label{cursor:pointer}
+    .say input{grid-column:1;grid-row:1;position:relative}
+    .say input::before{content:"";position:absolute;inset:-11px}
+    .say button{grid-column:3;grid-row:1/3;min-width:104px}
+    .callout{background:var(--purple);border-radius:40px 48px 36px 50px;padding:clamp(28px,5vw,48px);margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:28px;align-items:center}
+    .callout p{color:#fff;font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.4;text-wrap:pretty}
+
+    button{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--purple);background:var(--purple);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+    button:hover{background:#2A0878}
+    button:focus-visible{border-radius:999px}
+    button.ghost,button.idea{background:transparent;color:var(--purple)}
+    button.ghost:hover,button.idea:hover{background:var(--lav)}
+    .says button.ghost:hover{background:var(--lav)}
+
+    .page{position:relative;margin-top:32px;background:var(--paper);border:2px solid var(--soft);border-radius:36px 30px 38px 28px;padding:clamp(22px,5vw,48px);max-width:820px}
+    .page>label{display:block;font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.3;color:var(--purple);max-width:20em}
+    .page>textarea{margin:16px 0 12px;min-height:200px;line-height:2.25rem;padding:0 18px;font-size:1.1rem;background:#fff repeating-linear-gradient(transparent 0 calc(2.25rem - 2px),#EADFFA calc(2.25rem - 2px) 2.25rem) local;background-origin:content-box;background-clip:padding-box}
+    .page>.sprig{position:absolute;right:22px;top:-46px;width:92px}
+    .ideas{margin:22px 0;border-block:2px dashed var(--soft)}
+    .ideas summary{min-height:60px;font-size:1.12rem}
+    .ideas ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 20px}
+    .ideas p{margin-bottom:12px}
+    .idea{text-align:left;font-weight:500;border-color:var(--edge);border-radius:20px;line-height:1.35}
+    .idea:focus-visible{border-radius:20px}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .status{min-height:1.65em;margin-top:10px;font-weight:600}
+
+    .keep{margin-top:56px;max-width:820px}
+    .keep p{margin:8px 0 18px;max-width:42em}
+    .sure{margin-top:18px;background:var(--paper);border:2px solid var(--purple);border-radius:24px;padding:20px 22px}
+    .sure p{margin:0 0 14px;font-weight:600}
+
+    footer{background:var(--purple);color:#fff;padding-block:32px;font-size:1rem}
+    footer a{color:#fff}
+    footer p+p{margin-top:8px}
+    footer :focus-visible,.callout :focus-visible{outline-color:#fff}
+    #printout{display:none}
+
+    @media(max-width:759px){
+      .hero-top,.pair,.needs,.ways{grid-template-columns:minmax(0,1fr)}
+      .scene{max-width:380px;margin-inline:auto}
+      .ways{gap:12px} .ways a{padding:16px 20px}
+      #understanding{border-radius:32px 32px 0 0}
+      .need summary{font-size:1.1rem;gap:10px;padding:12px 16px 12px 12px;text-wrap:wrap} .need .ico{width:40px;height:40px}
+      .callout{grid-template-columns:minmax(0,1fr)} .callout svg{width:84px;order:-1}
+    }
+    @media(max-width:560px){
+      .wrap{width:calc(100% - 32px)}
+      .say{grid-template-columns:26px minmax(0,1fr);column-gap:14px} .say input{align-self:start;margin-top:2px}
+      .say button{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}
+      .private{grid-template-columns:minmax(0,1fr);gap:8px}
+      .page>.sprig{width:66px;top:-40px;right:14px}
+    }
+    @media(forced-colors:active){.pm::before,.pm::after{background:CanvasText}input[type=checkbox]{appearance:auto;-webkit-appearance:auto}input[type=checkbox]:checked::after{content:none}}
+    @media print{
+      @page{margin:18mm}
+      body{background:#fff;font-size:12pt}
+      body>*:not(#printout){display:none!important}
+      #printout{display:block}
+      #printout h1{font-size:24pt;margin-bottom:6mm}
+      #printout h2{font-size:15pt;margin:7mm 0 2mm;break-after:avoid;letter-spacing:0}
+      #printout ul{padding-left:1.2em}
+      #printout p{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <header><div class="wrap bar"><img src="../assets/NDW%20Logo%20Vector%20Small%20Purple.png" alt=""><p>Neurodiversity Works</p></div></header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <div class="hero-top">
+        <div>
+          <h1>The festive season, on your own terms</h1>
+          <p class="lead">A little space to understand your needs and explore what might make the next few days work better for you.</p>
+          <p>Use as much or as little of this as you like. There’s no right way to spend the festive period.</p>
+        </div>
+        <svg class="scene" viewBox="0 0 600 440" aria-hidden="true" focusable="false">
+        <path d="M58 214C40 104 150 26 282 34S560 72 566 208S470 402 300 404S76 322 58 214Z" fill="#E7DAFF"/>
+        <path d="M30 372C140 344 460 344 572 372C594 380 590 402 560 408C430 428 170 428 42 408C10 402 8 380 30 372Z" fill="#CDB6FA"/>
+        <g transform="translate(196 268) rotate(-34) scale(1.05)"><path d="M0 0C6-50-4-110 4-172" fill="none" stroke="#5C6B24" stroke-width="3.5" stroke-linecap="round"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -30) rotate(58) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -48) rotate(-56) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -76) rotate(50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -94) rotate(-50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -122) rotate(42) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -138) rotate(-40) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(4 -168) rotate(4) scale(.95)"/></g>
+        <g transform="translate(236 262) rotate(-4) scale(1.12)"><path d="M0 0C6-50-4-110 4-172" fill="none" stroke="#5C6B24" stroke-width="3.5" stroke-linecap="round"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -30) rotate(58) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -48) rotate(-56) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -76) rotate(50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -94) rotate(-50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -122) rotate(42) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -138) rotate(-40) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(4 -168) rotate(4) scale(.95)"/><g fill="#FF4530"><circle cx="16" cy="-58" r="9"/><circle cx="-14" cy="-72" r="8"/><circle cx="14" cy="-108" r="8"/></g><g fill="#FFB3A5"><circle cx="13" cy="-61" r="2.4"/><circle cx="-17" cy="-75" r="2.2"/><circle cx="11" cy="-111" r="2.2"/></g></g>
+        <g transform="translate(276 266) rotate(26) scale(.95)"><path d="M0 0C6-50-4-110 4-172" fill="none" stroke="#5C6B24" stroke-width="3.5" stroke-linecap="round"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -30) rotate(58) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -48) rotate(-56) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -76) rotate(50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -94) rotate(-50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -122) rotate(42) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#A5B250" transform="translate(1 -138) rotate(-40) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(4 -168) rotate(4) scale(.95)"/></g>
+        <path d="M66 252L52 384C130 362 206 366 262 392C318 366 394 362 472 384L458 252Z" fill="#3B0CA3"/>
+        <path d="M78 240C140 214 210 218 262 246L262 382C206 354 134 352 66 372Z" fill="#FFFDFA"/>
+        <path d="M262 246C314 218 384 214 446 240L458 372C390 352 318 354 262 382Z" fill="#FFF6EA"/>
+        <path d="M262 246C282 236 296 232 306 230L306 362C290 366 276 374 262 382Z" fill="#F3E3D3"/>
+        <path d="M262 246V382" stroke="#3B0CA3" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="none" stroke="#B79CF0" stroke-width="3.5" stroke-linecap="round"><path d="M104 262C142 250 186 250 226 262"/><path d="M100 286C142 273 190 274 232 287"/><path d="M98 310C130 300 160 299 188 304"/></g>
+        <g transform="translate(-10 0)"><path d="M368 318C340 298 338 272 354 268C363 266 368 275 369 281C371 275 378 266 387 270C401 277 395 300 368 318Z" fill="#FF4530"/>
+        <g fill="none" stroke="#F7B92B" stroke-width="5" stroke-linecap="round"><path d="M326 262L334 270"/><path d="M414 260L405 268"/><path d="M322 292L333 293"/><path d="M417 292L406 293"/></g></g>
+        <path d="M534 286C580 276 588 350 522 350" fill="none" stroke="#3B0CA3" stroke-width="17" stroke-linecap="round"/>
+        <path d="M414 262H542C544 338 530 398 478 398S412 338 414 262Z" fill="#5B2BD0"/>
+        <path d="M514 262H542C544 338 530 398 478 398C510 380 518 320 514 262Z" fill="#3B0CA3"/>
+        <path d="M416 306C440 316 460 296 482 306S522 316 541 304L539 322C520 334 504 316 482 324S438 334 418 324Z" fill="#FF4530"/>
+        <ellipse cx="478" cy="262" rx="64" ry="15" fill="#E7DAFF"/><ellipse cx="478" cy="264" rx="54" ry="10" fill="#7A3B21"/>
+        <g fill="none" stroke="#FFFDFA" stroke-width="7" stroke-linecap="round"><path d="M460 232C446 212 474 200 460 176"/><path d="M492 228C478 206 508 190 493 160"/></g>
+        <circle cx="86" cy="378" r="35" fill="#FF8A3D"/><path d="M110 352A35 35 0 0 1 62 403C92 408 116 384 110 352Z" fill="#F26A20"/>
+        <path d="M86 346C92 326 112 320 124 326C118 342 102 350 86 346Z" fill="#7C8B32"/><g fill="#FFC08F"><circle cx="72" cy="366" r="2.6"/><circle cx="80" cy="358" r="2.2"/><circle cx="70" cy="378" r="2.2"/></g>
+        <g fill="#F7B92B"><path d="M352 50Q352 70 372 70Q352 70 352 90Q352 70 332 70Q352 70 352 50Z"/><path d="M452 108Q452 122 466 122Q452 122 452 136Q452 122 438 122Q452 122 452 108Z"/><circle cx="112" cy="150" r="5"/><circle cx="516" cy="126" r="5"/></g>
+      </svg>
+      </div>
+      <nav aria-label="Sections of this page">
+        <ul class="ways">
+          <li><a href="#understanding"><strong>Understanding my festive experience</strong>Recognise what might be affecting you.</a></li>
+          <li><a href="#help"><strong>Things that might help</strong>Explore practical adjustments and ideas.</a></li>
+          <li><a href="#kindness"><strong>A little kindness to myself</strong>A moment to reflect on what you need.</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap"><div class="private">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><rect x="9" y="21" width="30" height="21" rx="7" class="f"/><path d="M24 29v5"/></svg>
+      <div>
+        <h2>Where your answers are kept</h2>
+        <p id="where">Anything you select or write is saved only in this browser, on this device, so it can be here when you come back. It isn’t sent to Neurodiversity Works or anyone else.</p>
+        <p id="shared">If you share this device, other people using this browser could see your answers. You can turn saving off here, or clear everything at the end of the page.</p>
+        <label class="switch" id="switch"><input type="checkbox" id="remember" checked autocomplete="off" aria-describedby="shared"><span>Save my answers in this browser</span></label>
+        <p id="saveStatus" role="status"></p>
+      </div>
+    </div></div>
+
+    <section class="part" id="understanding" aria-labelledby="h-u">
+      <div class="wrap">
+        <h2 id="h-u">Understanding my festive experience</h2>
+        <div class="intro">
+          <p>The festive period can place more demands on us whilst reducing our access to the things that usually help us cope.</p>
+          <p>You might recognise some of the experiences below. Select anything that feels relevant to you, or simply read through the suggestions.</p>
+        </div>
+        <div class="pair">
+        <fieldset><legend>Things I might find more demanding</legend><div class="ticks">
+          <label class="tick"><input type="checkbox" id="demand1" data-group="demand" data-text="Noise and sensory stimulation" autocomplete="off"><span>Noise and sensory stimulation</span></label>
+          <label class="tick"><input type="checkbox" id="demand2" data-group="demand" data-text="Social interaction" autocomplete="off"><span>Social interaction</span></label>
+          <label class="tick"><input type="checkbox" id="demand3" data-group="demand" data-text="Changes to routine" autocomplete="off"><span>Changes to routine</span></label>
+          <label class="tick"><input type="checkbox" id="demand4" data-group="demand" data-text="Uncertainty about plans" autocomplete="off"><span>Uncertainty about plans</span></label>
+          <label class="tick"><input type="checkbox" id="demand5" data-group="demand" data-text="Planning and decisions" autocomplete="off"><span>Planning and decisions</span></label>
+          <label class="tick"><input type="checkbox" id="demand6" data-group="demand" data-text="Family expectations" autocomplete="off"><span>Family expectations</span></label>
+          <label class="tick"><input type="checkbox" id="demand7" data-group="demand" data-text="Masking my feelings or needs" autocomplete="off"><span>Masking my feelings or needs</span></label>
+          <label class="tick"><input type="checkbox" id="demand8" data-group="demand" data-text="Unstructured time or boredom" autocomplete="off"><span>Unstructured time or boredom</span></label>
+          <label class="tick"><input type="checkbox" id="demand9" data-group="demand" data-text="Loneliness or grief" autocomplete="off"><span>Loneliness or grief</span></label>
+          <label class="tick"><input type="checkbox" id="demand10" data-group="demand" data-text="Caring responsibilities" autocomplete="off"><span>Caring responsibilities</span></label>
+        </div></fieldset>
+        <fieldset><legend>Things I usually rely on that might be less available</legend><div class="ticks">
+          <label class="tick"><input type="checkbox" id="rely1" data-group="rely" data-text="Time alone" autocomplete="off"><span>Time alone</span></label>
+          <label class="tick"><input type="checkbox" id="rely2" data-group="rely" data-text="Familiar routines" autocomplete="off"><span>Familiar routines</span></label>
+          <label class="tick"><input type="checkbox" id="rely3" data-group="rely" data-text="Sensory comforts" autocomplete="off"><span>Sensory comforts</span></label>
+          <label class="tick"><input type="checkbox" id="rely4" data-group="rely" data-text="Movement and exercise" autocomplete="off"><span>Movement and exercise</span></label>
+          <label class="tick"><input type="checkbox" id="rely5" data-group="rely" data-text="Predictability and choice" autocomplete="off"><span>Predictability and choice</span></label>
+          <label class="tick"><input type="checkbox" id="rely6" data-group="rely" data-text="Meaningful activities" autocomplete="off"><span>Meaningful activities</span></label>
+          <label class="tick"><input type="checkbox" id="rely7" data-group="rely" data-text="Connection with others" autocomplete="off"><span>Connection with others</span></label>
+          <label class="tick"><input type="checkbox" id="rely8" data-group="rely" data-text="Special interests" autocomplete="off"><span>Special interests</span></label>
+          <label class="tick"><input type="checkbox" id="rely9" data-group="rely" data-text="Familiar food and surroundings" autocomplete="off"><span>Familiar food and surroundings</span></label>
+          <label class="tick"><input type="checkbox" id="rely10" data-group="rely" data-text="Time to recover" autocomplete="off"><span>Time to recover</span></label>
+        </div></fieldset>
+        </div>
+        <div class="else"><label for="else">Anything else that feels relevant? <span class="opt">(optional)</span></label><textarea id="else" rows="3" autocomplete="off"></textarea></div>
+        <p class="notice">You might notice a connection between these two lists.</p>
+      </div>
+    </section>
+
+    <section class="part" id="help" aria-labelledby="h-h">
+      <div class="wrap">
+        <h2 id="h-h">Things that might help</h2>
+        <div class="intro"><p>Open whichever feels closest to what you need right now. You can tick any ideas you’d like to remember, or simply read through them.</p></div>
+        <div class="needs">
+        <div>
+        <details class="need" id="need-quiet">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 29v-5a15 15 0 0 1 30 0v5"/><rect x="6" y="27" width="8" height="13" rx="4" class="f"/><rect x="34" y="27" width="8" height="13" rx="4" class="f"/></svg><span>I need less stimulation</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need less stimulation">
+          <label class="tick"><input type="checkbox" id="try-quiet-1" data-group="try-quiet-" data-text="Wear something familiar and comfortable." autocomplete="off"><span>Wear something familiar and comfortable.</span></label>
+          <label class="tick"><input type="checkbox" id="try-quiet-2" data-group="try-quiet-" data-text="Use earplugs or headphones." autocomplete="off"><span>Use earplugs or headphones.</span></label>
+          <label class="tick"><input type="checkbox" id="try-quiet-3" data-group="try-quiet-" data-text="Find a quieter place to sit." autocomplete="off"><span>Find a quieter place to sit.</span></label>
+          <label class="tick"><input type="checkbox" id="try-quiet-4" data-group="try-quiet-" data-text="Take a sensory break before reaching your limit." autocomplete="off"><span>Take a sensory break before reaching your limit.</span></label>
+            </div>
+            <label for="own-quiet">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-quiet" data-own="I need less stimulation" data-tries="try-quiet-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        <details class="need" id="need-more">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="24" r="15" class="f"/><path d="M11 17c8 0 16 5 21 17M9 26c7-1 12 3 16 12M20 9c8 2 14 8 17 17M37 32c5 3 6 7 3 10"/></svg><span>I need more stimulation</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need more stimulation">
+          <label class="tick"><input type="checkbox" id="try-more-1" data-group="try-more-" data-text="Go for a walk or find an opportunity to move." autocomplete="off"><span>Go for a walk or find an opportunity to move.</span></label>
+          <label class="tick"><input type="checkbox" id="try-more-2" data-group="try-more-" data-text="Bring a craft, fidget or something to do with your hands." autocomplete="off"><span>Bring a craft, fidget or something to do with your hands.</span></label>
+          <label class="tick"><input type="checkbox" id="try-more-3" data-group="try-more-" data-text="Make time for an engaging activity or special interest." autocomplete="off"><span>Make time for an engaging activity or special interest.</span></label>
+            </div>
+            <label for="own-more">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-more" data-own="I need more stimulation" data-tries="try-more-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        <details class="need" id="need-predict">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="31" rx="6" class="f"/><path d="M8 19h32M17 6v8M31 6v8M16 27h7M16 34h14"/></svg><span>I need more predictability</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need more predictability">
+          <label class="tick"><input type="checkbox" id="try-predict-1" data-group="try-predict-" data-text="Ask who will be there and roughly what the plan is." autocomplete="off"><span>Ask who will be there and roughly what the plan is.</span></label>
+          <label class="tick"><input type="checkbox" id="try-predict-2" data-group="try-predict-" data-text="Preserve a familiar part of your ordinary routine." autocomplete="off"><span>Preserve a familiar part of your ordinary routine.</span></label>
+          <label class="tick"><input type="checkbox" id="try-predict-3" data-group="try-predict-" data-text="Allow yourself time between activities." autocomplete="off"><span>Allow yourself time between activities.</span></label>
+            </div>
+            <label for="own-predict">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-predict" data-own="I need more predictability" data-tries="try-predict-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        <details class="need" id="need-social">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 24v-8a7 7 0 0 1 7-7h10a7 7 0 0 1 7 7v8"/><path d="M6 27a5 5 0 0 1 10 0v4h16v-4a5 5 0 0 1 10 0v11H6z" class="f"/><path d="M12 38v4M36 38v4"/></svg><span>I need less social demand</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need less social demand">
+          <label class="tick"><input type="checkbox" id="try-social-1" data-group="try-social-" data-text="Participate in a shared activity rather than conversation." autocomplete="off"><span>Participate in a shared activity rather than conversation.</span></label>
+          <label class="tick"><input type="checkbox" id="try-social-2" data-group="try-social-" data-text="Sit quietly amongst others." autocomplete="off"><span>Sit quietly amongst others.</span></label>
+          <label class="tick"><input type="checkbox" id="try-social-3" data-group="try-social-" data-text="Consider arriving later or leaving earlier." autocomplete="off"><span>Consider arriving later or leaving earlier.</span></label>
+            </div>
+            <label for="own-social">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-social" data-own="I need less social demand" data-tries="try-social-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        </div>
+        <div>
+        <details class="need" id="need-connect">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18h15v9a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7zM28 18h15v9a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z" class="f"/><path d="M4 39h40M12 12c-2-3 2-4 0-7M35 12c-2-3 2-4 0-7"/></svg><span>I need connection</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need connection">
+          <label class="tick"><input type="checkbox" id="try-connect-1" data-group="try-connect-" data-text="Arrange a call with someone you feel comfortable with." autocomplete="off"><span>Arrange a call with someone you feel comfortable with.</span></label>
+          <label class="tick"><input type="checkbox" id="try-connect-2" data-group="try-connect-" data-text="Find an opportunity for parallel play or a shared activity." autocomplete="off"><span>Find an opportunity for parallel play or a shared activity.</span></label>
+          <label class="tick"><input type="checkbox" id="try-connect-3" data-group="try-connect-" data-text="Make one small plan to look forward to." autocomplete="off"><span>Make one small plan to look forward to.</span></label>
+            </div>
+            <label for="own-connect">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-connect" data-own="I need connection" data-tries="try-connect-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        <details class="need" id="need-choice">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M17 43h14"/><path d="M10 10h23l6 5-6 5H10z" class="f"/><path d="M38 24H17l-6 5 6 5h21z" class="f"/></svg><span>I need more choice</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need more choice">
+          <label class="tick"><input type="checkbox" id="try-choice-1" data-group="try-choice-" data-text="Choose which activities you particularly want to join." autocomplete="off"><span>Choose which activities you particularly want to join.</span></label>
+          <label class="tick"><input type="checkbox" id="try-choice-2" data-group="try-choice-" data-text="Find a part of the day that can belong to you." autocomplete="off"><span>Find a part of the day that can belong to you.</span></label>
+          <label class="tick"><input type="checkbox" id="try-choice-3" data-group="try-choice-" data-text="Give yourself permission to change your mind." autocomplete="off"><span>Give yourself permission to change your mind.</span></label>
+            </div>
+            <label for="own-choice">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-choice" data-own="I need more choice" data-tries="try-choice-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        <details class="need" id="need-recover">
+          <summary><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M36 30A16 16 0 0 1 19 9a16 16 0 1 0 17 21z" class="f"/><path d="M33 8v8M29 12h8M41 20v4M39 22h4"/></svg><span>I need time to recover</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="need-body">
+            <div class="ticks" role="group" aria-label="I need time to recover">
+          <label class="tick"><input type="checkbox" id="try-recover-1" data-group="try-recover-" data-text="Build in a break before you feel overwhelmed." autocomplete="off"><span>Build in a break before you feel overwhelmed.</span></label>
+          <label class="tick"><input type="checkbox" id="try-recover-2" data-group="try-recover-" data-text="Protect some time after a demanding event." autocomplete="off"><span>Protect some time after a demanding event.</span></label>
+          <label class="tick"><input type="checkbox" id="try-recover-3" data-group="try-recover-" data-text="Choose activities that are genuinely restorative for you." autocomplete="off"><span>Choose activities that are genuinely restorative for you.</span></label>
+            </div>
+            <label for="own-recover">Something else that helps me <span class="opt">(optional)</span></label>
+            <textarea id="own-recover" data-own="I need time to recover" data-tries="try-recover-" rows="2" autocomplete="off"></textarea>
+          </div>
+        </details>
+        </div>
+        </div>
+
+        <div class="words">
+          <h3>Words to have ready</h3>
+          <div class="intro"><p>It can be hard to find the words in the moment. You can copy any of these into a message, or tick the ones you’d like to include when you print your answers.</p></div>
+          <ul class="says">
+        <li class="say"><input type="checkbox" id="word1" data-group="words" data-text="When you need some time alone: “I’m going to take a little time to myself. I’ll come back in a while.”" autocomplete="off"><h4 id="w1"><label for="word1">When you need some time alone</label></h4><p>“I’m going to take a little time to myself. I’ll come back in a while.”</p><button type="button" class="ghost copy-line" data-copy="I’m going to take a little time to myself. I’ll come back in a while." aria-describedby="w1">Copy</button></li>
+        <li class="say"><input type="checkbox" id="word2" data-group="words" data-text="When you need predictability: “It would really help me to know roughly what the plan is.”" autocomplete="off"><h4 id="w2"><label for="word2">When you need predictability</label></h4><p>“It would really help me to know roughly what the plan is.”</p><button type="button" class="ghost copy-line" data-copy="It would really help me to know roughly what the plan is." aria-describedby="w2">Copy</button></li>
+        <li class="say"><input type="checkbox" id="word3" data-group="words" data-text="When you don’t want to participate: “I’m going to sit this one out, but I’ll join you for the next thing.”" autocomplete="off"><h4 id="w3"><label for="word3">When you don’t want to participate</label></h4><p>“I’m going to sit this one out, but I’ll join you for the next thing.”</p><button type="button" class="ghost copy-line" data-copy="I’m going to sit this one out, but I’ll join you for the next thing." aria-describedby="w3">Copy</button></li>
+        <li class="say"><input type="checkbox" id="word4" data-group="words" data-text="When someone asks a personal question: “I’d rather leave that conversation for another time.”" autocomplete="off"><h4 id="w4"><label for="word4">When someone asks a personal question</label></h4><p>“I’d rather leave that conversation for another time.”</p><button type="button" class="ghost copy-line" data-copy="I’d rather leave that conversation for another time." aria-describedby="w4">Copy</button></li>
+        <li class="say"><input type="checkbox" id="word5" data-group="words" data-text="When you’re experiencing sensory overload: “I’m finding it difficult to follow the conversation with the TV on. Could we turn it down?”" autocomplete="off"><h4 id="w5"><label for="word5">When you’re experiencing sensory overload</label></h4><p>“I’m finding it difficult to follow the conversation with the TV on. Could we turn it down?”</p><button type="button" class="ghost copy-line" data-copy="I’m finding it difficult to follow the conversation with the TV on. Could we turn it down?" aria-describedby="w5">Copy</button></li>
+          </ul>
+          <div class="intro"><p>It isn’t always possible or safe to communicate what you need, and that isn’t a failure on your part. Not every adjustment requires someone else’s cooperation.</p></div>
+        </div>
+
+        <div class="callout">
+          <p>You don’t have to notice that you’re overwhelmed before you’re allowed to take a break. You can make space for your needs whilst you’re still doing well.</p>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M88 74A40 40 0 0 1 46 20A42 42 0 1 0 88 74Z" fill="#F7B92B"/><g fill="#CDB6FA"><path d="M88 14Q88 30 104 30Q88 30 88 46Q88 30 72 30Q88 30 88 14Z"/><circle cx="106" cy="56" r="4"/><circle cx="66" cy="10" r="3"/></g></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="kindness" aria-labelledby="h-k">
+      <div class="wrap">
+        <h2 id="h-k">A little kindness to myself</h2>
+        <div class="page">
+          <svg class="sprig" viewBox="-70 -230 140 240" aria-hidden="true"><g transform="rotate(8)"><path d="M0 0C6-50-4-110 4-172" fill="none" stroke="#5C6B24" stroke-width="3.5" stroke-linecap="round"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -30) rotate(58) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -48) rotate(-56) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -76) rotate(50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -94) rotate(-50) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(1 -122) rotate(42) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#5C6B24" transform="translate(1 -138) rotate(-40) scale(.95)"/><path d="M0 0C11-14 11-34 0-50C-11-34-11-14 0 0Z" fill="#7C8B32" transform="translate(4 -168) rotate(4) scale(.95)"/><g fill="#FF4530"><circle cx="16" cy="-58" r="9"/><circle cx="-14" cy="-72" r="8"/><circle cx="14" cy="-108" r="8"/></g><g fill="#FFB3A5"><circle cx="13" cy="-61" r="2.4"/><circle cx="-17" cy="-75" r="2.2"/><circle cx="11" cy="-111" r="2.2"/></g></g></svg>
+          <label for="kind">Over the next few days, I’d like to give myself permission to…</label>
+          <textarea id="kind" rows="5" autocomplete="off" aria-describedby="kindHint"></textarea>
+          <p id="kindHint">It can be something very small. You don’t have to come up with an answer.</p>
+          <details class="ideas"><summary><span>Some ideas, if you’d like them</span><span class="pm" aria-hidden="true"></span></summary>
+            <p>Select one to add it to your reflection.</p>
+            <ul>
+            <li><button type="button" class="idea">Do something just because I enjoy it.</button></li>
+            <li><button type="button" class="idea">Take a break before I need one.</button></li>
+            <li><button type="button" class="idea">Change my mind.</button></li>
+            <li><button type="button" class="idea">Ask for help.</button></li>
+            <li><button type="button" class="idea">Let go of a tradition.</button></li>
+            <li><button type="button" class="idea">Feel however I actually feel.</button></li>
+            <li><button type="button" class="idea">Have a quiet, uneventful Christmas.</button></li>
+            </ul>
+          </details>
+          <div class="row"><button type="button" id="copyKind">Copy my reflection</button><button type="button" class="ghost" id="clearKind">Clear my reflection</button><button type="button" class="ghost" id="undoKind" hidden>Undo</button></div>
+          <p class="status" id="kindStatus" role="status"></p>
+        </div>
+
+        <div class="keep">
+          <h3>Keep a copy, or clear this page</h3>
+          <p>Browsers sometimes clear saved answers by themselves, and they won’t appear if you open this page in a different app or on another device. Copy or print them if you’d like to hold on to them.</p>
+          <div class="row"><button type="button" class="ghost" id="copyAll">Copy all my answers</button><button type="button" class="ghost" id="print">Print my answers</button><button type="button" class="ghost" id="clear" aria-expanded="false" aria-controls="sure">Clear my answers</button></div>
+          <div class="sure" id="sure" hidden><p id="sureText">Clear everything you’ve selected and written on this page? This can’t be undone.</p><div class="row"><button type="button" id="yesClear" aria-describedby="sureText">Yes, clear it</button><button type="button" class="ghost" id="noClear">Keep my answers</button></div></div>
+          <p class="status" id="keepStatus" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <p>This is a reflective resource, not a diagnostic assessment or a substitute for appropriate support.</p>
+    <p>&copy; 2026 <a href="https://community.neurodiversity.works" target="_blank" rel="noopener noreferrer">Neurodiversity Works<span class="vh"> (opens in a new tab)</span></a>. All rights reserved.</p>
+  </div></footer>
+  <div id="printout"></div>
+  <p class="vh" id="live" role="status"></p>
+
+  <script>
+  (()=>{
+    'use strict';
+    const KEY='ndw-festive-workbook-2026', OFF=KEY+'-saving-off';
+    const $=id=>document.getElementById(id);
+    const boxes=[...document.querySelectorAll('input[data-group]')];
+    const texts=[...document.querySelectorAll('main textarea')];
+    const say=(id,msg)=>{$(id).textContent='';setTimeout(()=>{$(id).textContent=msg},50)};
+
+    let store=null;
+    try{const s=window.localStorage;s.setItem(KEY+'-test','1');s.removeItem(KEY+'-test');store=s}catch(e){}
+    if(!store){
+      $('where').textContent='This browser isn’t allowing answers to be saved, so anything you select or write will disappear when you close this page. It isn’t sent to Neurodiversity Works or anyone else.';
+      $('shared').textContent='You can copy or print your answers at the end of the page.';
+      $('switch').hidden=true;
+    }
+
+    function save(){
+      if(!store||!$('remember').checked)return;
+      const ticks=boxes.filter(b=>b.checked).map(b=>b.id), notes={};
+      texts.forEach(t=>{if(t.value.trim())notes[t.id]=t.value});
+      try{
+        if(ticks.length||Object.keys(notes).length)store.setItem(KEY,JSON.stringify({ticks,notes}));
+        else store.removeItem(KEY);
+      }catch(e){$('saveStatus').textContent='Your latest changes couldn’t be saved in this browser. Copy or print them if you’d like to keep them.'}
+    }
+    if(store){
+      $('remember').checked=!store.getItem(OFF);
+      try{
+        const d=JSON.parse(store.getItem(KEY)||'{}');
+        boxes.forEach(b=>{b.checked=(d.ticks||[]).includes(b.id)});
+        texts.forEach(t=>{t.value=(d.notes||{})[t.id]||''});
+      }catch(e){}
+    }
+    boxes.forEach(b=>b.addEventListener('change',save));
+    texts.forEach(t=>t.addEventListener('input',save));
+    $('remember').addEventListener('change',()=>{
+      if($('remember').checked){store.removeItem(OFF);save();say('saveStatus','Saving is on.')}
+      else{store.setItem(OFF,'1');store.removeItem(KEY);say('saveStatus','Saving is off, and any saved answers have been removed from this browser. What’s on the page now will stay until you close or refresh it.')}
+    });
+
+    async function copy(text){
+      try{await navigator.clipboard.writeText(text);return true}catch(e){}
+      const back=document.activeElement, ta=document.createElement('textarea');
+      ta.value=text;ta.style.cssText='position:fixed;top:0;left:-9999px';document.body.append(ta);ta.select();
+      let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      ta.remove();back&&back.focus({preventScroll:true});return ok;
+    }
+    const FAIL='Copying didn’t work in this browser. You can select the text and copy it instead.';
+
+    document.querySelectorAll('.copy-line').forEach(b=>b.addEventListener('click',async()=>{
+      const ok=await copy(b.dataset.copy);
+      say('live',ok?'Copied.':FAIL);
+      b.textContent=ok?'Copied':'Couldn’t copy';
+      clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copy'},2500);
+    }));
+
+    document.querySelectorAll('.idea').forEach(b=>b.addEventListener('click',()=>{
+      const t=$('kind'), idea=b.textContent;
+      if(t.value.split('\n').some(l=>l.trim()===idea)){say('kindStatus','That’s already in your reflection.');return}
+      t.value=t.value.trim()?t.value.trimEnd()+'\n'+idea:idea;
+      save();say('kindStatus','Added to your reflection.');
+    }));
+    $('copyKind').addEventListener('click',async()=>{
+      const v=$('kind').value.trim();
+      if(!v)return say('kindStatus','There’s nothing written here to copy, and that’s absolutely fine.');
+      say('kindStatus',await copy('Over the next few days, I’d like to give myself permission to…\n\n'+v)?'Your reflection has been copied.':FAIL);
+    });
+
+    let cleared='';
+    const undo=on=>{$('undoKind').hidden=!on;if(!on)cleared=''};
+    $('clearKind').addEventListener('click',()=>{
+      const t=$('kind');
+      if(!t.value.trim())return say('kindStatus','There’s nothing written here to clear.');
+      const old=t.value;t.value='';save();undo(true);cleared=old;
+      say('kindStatus','Your reflection has been cleared. Select Undo to bring it back.');
+    });
+    $('undoKind').addEventListener('click',()=>{
+      const t=$('kind');t.value=cleared+(t.value.trim()?'\n'+t.value:'');
+      save();undo(false);t.focus();say('kindStatus','Your reflection is back.');
+    });
+
+    function answers(){
+      const out=[], group=g=>boxes.filter(b=>b.dataset.group===g&&b.checked).map(b=>b.dataset.text);
+      const add=(h,v)=>{if(v.length)out.push([h,v])};
+      add('Things I might find more demanding',group('demand'));
+      add('Things I usually rely on that might be less available',group('rely'));
+      const val=id=>$(id).value.trim();
+      add('Anything else that feels relevant',val('else'));
+      texts.filter(t=>t.dataset.own).forEach(t=>add(t.dataset.own,[...group(t.dataset.tries),t.value.trim()].filter(Boolean)));
+      add('Words to have ready',group('words'));
+      add('Over the next few days, I’d like to give myself permission to…',val('kind'));
+      return out;
+    }
+    $('copyAll').addEventListener('click',async()=>{
+      const a=answers();
+      if(!a.length)return say('keepStatus','There’s nothing to copy yet, and that’s absolutely fine.');
+      const body=a.map(([h,v])=>h+'\n'+(Array.isArray(v)?v.map(x=>'• '+x).join('\n'):v)).join('\n\n');
+      say('keepStatus',await copy('The festive season, on your own terms\n\n'+body)?'Your answers have been copied.':FAIL);
+    });
+    const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+    function fillPrint(){
+      const p=$('printout'), a=answers();
+      p.replaceChildren(el('h1','The festive season, on your own terms'));
+      if(!a.length)p.append(el('p','Nothing has been added, and that’s absolutely fine.'));
+      a.forEach(([h,v])=>{
+        p.append(el('h2',h));
+        if(Array.isArray(v)){const u=el('ul');v.forEach(x=>u.append(el('li',x)));p.append(u)}else p.append(el('p',v));
+      });
+    }
+    window.addEventListener('beforeprint',fillPrint);
+    $('print').addEventListener('click',()=>{
+      if(!answers().length)return say('keepStatus','There’s nothing to print yet, and that’s absolutely fine.');
+      fillPrint();window.print();
+    });
+
+    const ask=open=>{$('sure').hidden=!open;$('clear').setAttribute('aria-expanded',open)};
+    $('clear').addEventListener('click',()=>{const open=$('sure').hidden;ask(open);if(open)$('noClear').focus()});
+    $('noClear').addEventListener('click',()=>{ask(false);$('clear').focus()});
+    $('yesClear').addEventListener('click',()=>{
+      boxes.forEach(b=>{b.checked=false});texts.forEach(t=>{t.value=''});
+      if(store)store.removeItem(KEY);
+      undo(false);$('printout').replaceChildren();$('kindStatus').textContent='';
+      ask(false);$('clear').focus();say('keepStatus','Your answers have been cleared from this page and this browser.');
+    });
+  })();
+  </script>
+</body>
+</html>

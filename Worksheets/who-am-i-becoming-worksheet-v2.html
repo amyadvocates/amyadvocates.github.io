@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Am I Becoming? — Worksheet | Neurodiversity Works</title>
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      src: url("../assets/fonts/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+      font-weight: 100 900; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Fraunces";
+      src: url("../assets/fonts/Fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+      font-weight: 100 900; font-style: italic; font-display: swap;
+    }
+    :root {
+      --display: "Fraunces", Georgia, serif;
+      --tint: #F1EAFE;
+      --bg: #FDF0E3;
+      --white: #FFFFFF;
+      --text: #0F1440;
+      --heading: #0F1440;
+      --accent: #5F38D8;
+      --accent-dark: #4A29B8;
+      --coral: #E63E1A;
+      --peach: #FBD3C3;
+      --lavender: #C7A9F9;
+      --lime: #C5D63D;
+      --yellow: #F4B740;
+      --line: #F3CFC0;
+      --teal: #4A4E78;
+      --warm: #FBD3C3;
+      --border: #A9A0B8;
+      --card-bg: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Accessibility ─────────────────────────────── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    *:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; top: -60px; left: 16px;
+      background: var(--accent); color: #fff;
+      padding: 10px 18px; border-radius: 6px;
+      font-weight: 700; text-decoration: none; z-index: 9999;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* ── Header ───────────────────────────────────── */
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e8e4f0;
+      color: #111;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .brand { font-size: 1.05rem; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+    .brand em { color: #5F38D8; font-style: italic; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: #555; margin-top: 2px; font-weight: 400; }
+    .workshop-tag {
+      font-size: 0.82rem; color: #5F38D8;
+      border: 1px solid #5F38D8;
+      padding: 4px 10px; border-radius: 20px; font-weight: 600;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero { position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
+    .hero-inner { position: relative; max-width: 760px; margin: 0 auto; padding: 56px 22px 44px; }
+    .hero-tag {
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin: 0 0 12px 18px;
+    }
+    .hero-blob {
+      display: inline-block; background: var(--peach);
+      padding: 26px 40px 30px; max-width: 100%;
+      border-radius: 70px 96px 64px 88px / 60px 74px 82px 66px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 600; font-variation-settings: 'SOFT' 100;
+      font-size: clamp(2.5rem, 9vw, 4.2rem); line-height: 1.02;
+      letter-spacing: -0.02em; color: var(--heading);
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-pill {
+      position: relative; margin: -12px 0 0 34px; max-width: 30em;
+      background: var(--accent); color: #fff; border-radius: 34px;
+      padding: 18px 28px; font-family: var(--display); font-variation-settings: 'SOFT' 100;
+      font-size: 1.12rem; line-height: 1.4;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .hero-pill strong { font-weight: 700; }
+    .hero-note { margin: 16px 0 0 18px; font-size: 0.88rem; color: var(--teal); }
+    .deco { position: absolute; pointer-events: none; overflow: visible; }
+    .deco-lime { left: -8px; top: 38%; width: 70px; }
+    .deco-yellow { right: 26px; top: 20px; width: 96px; }
+    .deco-star-coral { left: 22px; top: 20px; width: 34px; }
+    .deco-star-lav { right: 140px; top: 46px; width: 26px; }
+    .deco-dots { right: 40px; top: 110px; width: 64px; }
+    .deco-blob {
+      right: -120px; bottom: 18px; width: 300px; height: 210px; border-radius: 50%;
+      background: var(--lavender);
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    @media (max-width: 600px) {
+      .hero-inner { padding: 48px 16px 34px; }
+      .hero-blob { padding: 20px 24px 24px; border-radius: 44px 58px 40px 52px / 40px 48px 52px 44px; }
+      .hero-pill { margin-left: 12px; padding: 14px 20px; font-size: 1.02rem; border-radius: 26px; }
+      .deco-dots, .deco-star-lav { display: none; }
+      .deco-blob { display: none; }
+      .deco-yellow { width: 70px; right: 14px; }
+      .deco-lime { width: 44px; top: 30%; }
+    }
+
+    /* ── Main ─────────────────────────────────────── */
+    main { max-width: 760px; margin: 0 auto; padding: 8px 22px 80px; }
+
+    .part-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 2px;
+    }
+    h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: 1.8rem; color: var(--heading); line-height: 1.15; letter-spacing: -0.01em;
+      font-variation-settings: 'SOFT' 100;
+    }
+    h3 {
+      font-family: var(--display); font-weight: 600; font-size: 1.2rem;
+      color: var(--heading); margin: 26px 0 8px; font-variation-settings: 'SOFT' 100;
+    }
+
+    .info-box {
+      background: var(--white);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px; margin: 16px 0; font-size: 0.91rem;
+    }
+
+    .step { margin-top: 44px; }
+    .step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .step-num {
+      flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: grid; place-content: center;
+      font-family: var(--display); font-weight: 600; font-size: 1.35rem;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    section.step:nth-of-type(2) .step-num { background: var(--coral); }
+    section.step:nth-of-type(3) .step-num { background: var(--heading); }
+    .step-intro { font-size: 0.97rem; margin-bottom: 16px; }
+
+    .card {
+      background: var(--white);
+      border: none;
+      border-radius: 22px;
+      padding: 18px 20px 20px; margin: 16px 0;
+      box-shadow: 0 5px 0 var(--peach);
+    }
+
+    fieldset { border: none; min-width: 0; }
+
+    /* ── Statement tiles ──────────────────────────── */
+    .stem {
+      font-family: var(--display); font-weight: 600; font-variation-settings: 'SOFT' 100;
+      color: var(--accent); font-size: 1.15rem; margin-bottom: 10px;
+    }
+    .tiles { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .tiles { grid-template-columns: 1fr 1fr; } }
+    .tile {
+      display: flex; align-items: center; gap: 11px;
+      padding: 12px 14px; min-height: 56px;
+      border: 2px solid var(--line); border-radius: 14px;
+      background: var(--bg); cursor: pointer;
+      font-size: 0.94rem; line-height: 1.35;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+    }
+    .tile:hover { border-color: var(--accent); background: var(--white); }
+    .tile input {
+      appearance: none; -webkit-appearance: none;
+      flex-shrink: 0; width: 22px; height: 22px;
+      border: 2px solid var(--border); border-radius: 50%;
+      background: var(--white); display: grid; place-content: center; cursor: pointer;
+    }
+    .tile input:checked { border-color: var(--white); }
+    .tile input:checked::after { content: "✓"; color: var(--accent); font-weight: 800; font-size: 0.82rem; line-height: 1; }
+    .tile input:focus-visible { outline: none; }
+    .tile:has(input:focus-visible) { outline: 3px solid var(--heading); outline-offset: 3px; }
+    .tile:has(input:checked) {
+      background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .tile:has(input:disabled) { opacity: 0.45; cursor: default; }
+    .tile:has(input:disabled):hover { border-color: var(--line); background: var(--bg); }
+
+    .check-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; font-size: 0.93rem; padding: 9px 0;
+    }
+    .check-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 20px; height: 20px; accent-color: var(--accent);
+    }
+
+    .tick-count {
+      position: sticky; bottom: 44px; z-index: 50;
+      background: var(--white);
+      border: 2px solid var(--accent); border-radius: 999px;
+      box-shadow: 0 4px 0 var(--peach);
+      padding: 9px 18px; margin: 16px auto 0; width: fit-content; max-width: 100%;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+      font-size: 0.86rem; font-weight: 700; color: var(--heading);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--tint); border: 1px solid var(--lavender);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dots i.on { background: var(--accent); border-color: var(--accent); transform: scale(1.1); }
+
+    /* ── Choices ──────────────────────────────────── */
+    .choice-group { display: flex; flex-direction: column; gap: 8px; }
+    .choice-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; padding: 11px 14px;
+      border: 2px solid var(--line); border-radius: 14px;
+      background: var(--white); font-size: 0.94rem; line-height: 1.45;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .choice-label:hover { border-color: var(--accent); background: var(--white); }
+    .choice-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 18px; height: 18px; accent-color: var(--accent);
+    }
+    .choice-label:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+    .choice-label:has(input:checked) span { font-weight: 600; }
+    .choice-label small { display: block; font-weight: 400; color: var(--teal); font-size: 0.84rem; }
+
+    /* ── Result ───────────────────────────────────── */
+    .result-card {
+      position: relative; overflow: hidden;
+      background: var(--accent); color: #fff;
+      border-radius: 40px 52px 44px 48px / 44px 40px 50px 42px;
+      padding: 30px 34px 32px; margin: 14px 0;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .result-card::after {
+      content: ""; position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      right: -70px; bottom: -110px; background: var(--lavender); opacity: 0.45; pointer-events: none;
+    }
+    .result-card:not([hidden]) { animation: rise 0.45s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .result-label {
+      display: inline-block; background: var(--yellow); color: var(--heading);
+      border-radius: 999px; padding: 3px 12px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .result-name {
+      position: relative; font-family: var(--display); font-weight: 600; font-variation-settings: 'SOFT' 100;
+      font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em;
+      margin: 10px 0 8px;
+    }
+    .result-desc { position: relative; font-family: var(--display); font-variation-settings: 'SOFT' 100; font-size: 1.12rem; max-width: 30em; }
+    .result-note { position: relative; font-size: 0.9rem; margin-top: 12px; }
+    .empty-note {
+      border: 2px dashed var(--border); border-radius: 22px;
+      padding: 22px 18px; font-size: 0.93rem; color: var(--teal); text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .result-card:not([hidden]) { animation: none; }
+      .tile, .dots i { transition: none; }
+    }
+
+    details { margin-top: 12px; }
+    summary {
+      cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--accent);
+      padding: 6px 0;
+    }
+    details .choice-group { margin-top: 8px; }
+
+    /* ── Fields ───────────────────────────────────── */
+    .field { margin: 16px 0; }
+    .field-label { display: block; font-weight: 700; font-size: 0.93rem; margin-bottom: 5px; }
+    .field-hint { font-size: 0.85rem; color: var(--teal); margin-bottom: 8px; }
+    textarea, input[type="text"] {
+      width: 100%; padding: 10px 13px;
+      border: 2px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.93rem; color: var(--text);
+      background: var(--white); resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent);
+    }
+    textarea { min-height: 70px; }
+
+    .example {
+      background: var(--white); border: 1px dashed var(--border);
+      border-radius: 8px; padding: 12px 14px; font-size: 0.87rem; margin: 10px 0;
+    }
+    .example strong { color: var(--coral); }
+
+    /* ── Share block ──────────────────────────────── */
+    .share-box {
+      background: var(--white); border: 2px solid var(--accent);
+      border-radius: 24px; padding: 20px 22px; margin: 12px 0;
+      box-shadow: 0 5px 0 var(--peach);
+    }
+    .share-text {
+      white-space: pre-wrap; font-family: inherit; font-size: 0.93rem;
+      background: var(--tint); border-radius: 10px; padding: 14px 16px; margin: 0 0 10px;
+      font-size: 0.98rem; line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .share-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .copy-status { font-size: 0.86rem; color: var(--teal); font-weight: 700; }
+
+    .btn {
+      padding: 12px 24px; border: none; border-radius: 999px;
+      font-family: inherit; font-size: 0.91rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #4A29B8; }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .end-actions {
+      margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;
+      justify-content: space-between; align-items: center;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media print {
+      .skip-link, footer, .tick-count, .end-actions, .share-actions, details { display: none !important; }
+      .hero-inner { padding: 24px; }
+      .deco { display: none; }
+      .tile:not(:has(input:checked)) { opacity: 0.55; }
+      main { padding: 16px 24px 24px; max-width: 100%; }
+      body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .step { break-inside: avoid-page; }
+      .card { break-inside: avoid; }
+      textarea, input[type="text"] { border: 1px solid #B8B3C4 !important; background: white !important; }
+      .choice-label { border: 1px solid #B8B3C4 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to worksheet content</a>
+
+<header>
+  <div class="header-left">
+    <img src="../assets/NDW%20Logo%20Vector%20Small%20Purple.png" width="42" alt="Neurodiversity Works logo" style="display:block;flex-shrink:0;height:auto;">
+    <div>
+      <div class="brand">Neurodiversity <em>Works</em></div>
+      <div class="brand-sub">Who Am I Becoming?</div>
+    </div>
+  </div>
+  <div class="workshop-tag">Workshop Worksheet</div>
+</header>
+
+<section class="hero" aria-labelledby="pageTitle">
+  <div class="deco deco-blob" aria-hidden="true"></div>
+  <svg class="deco deco-lime" aria-hidden="true" viewBox="0 0 90 200"><path d="M-20 22 C34 6 58 44 36 74 S6 118 42 132 S72 176 38 190" fill="none" stroke="#C5D63D" stroke-width="11" stroke-linecap="round"/></svg>
+  <svg class="deco deco-yellow" aria-hidden="true" viewBox="0 0 200 70"><path d="M10 42 C30 8 56 8 74 38 S118 70 138 44 S170 16 190 30" fill="none" stroke="#F4B740" stroke-width="9" stroke-linecap="round"/></svg>
+  <svg class="deco deco-star-coral" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 0 Q20 20 40 20 Q20 20 20 40 Q20 20 0 20 Q20 20 20 0Z" fill="#E63E1A"/></svg>
+  <svg class="deco deco-star-lav" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 0 Q20 20 40 20 Q20 20 20 40 Q20 20 0 20 Q20 20 20 0Z" fill="#C7A9F9"/></svg>
+  <svg class="deco deco-dots" aria-hidden="true" viewBox="0 0 80 70"><g fill="#0F1440"><circle cx="8" cy="20" r="3.5"/><circle cx="30" cy="8" r="3.5"/><circle cx="52" cy="22" r="3.5"/><circle cx="24" cy="38" r="3.5"/><circle cx="46" cy="50" r="3.5"/><circle cx="70" cy="40" r="3.5"/><circle cx="64" cy="8" r="3.5"/></g></svg>
+  <div class="hero-inner">
+    <p class="hero-tag">Workshop worksheet</p>
+    <div class="hero-blob"><h1 id="pageTitle">Who am I <em>becoming?</em></h1></div>
+    <p class="hero-pill">Picture a life that fits a little better. Tick what you'd like more of, find where to start, and choose <strong>one small step</strong> for this week.</p>
+    <p class="hero-note">There are no right answers. Your answers save in this browser only.</p>
+  </div>
+</section>
+
+<main id="main" tabindex="-1">
+
+  <!-- ══════════ STEP 1 ══════════ -->
+  <section class="step" aria-labelledby="s1h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <p class="part-tag">Step 1 of 3</p>
+        <h2 id="s1h">Who am I becoming?</h2>
+      </div>
+    </div>
+    <p class="step-intro">Tick the statements you'd like to be more true of you. Go with the ones that pull at you. You can tick up to 8.</p>
+
+    <div id="groups"></div>
+
+    <div class="tick-count" id="tickCount" role="status" aria-live="polite">0 of 8 ticked</div>
+  </section>
+
+  <!-- ══════════ STEP 2 ══════════ -->
+  <section class="step" aria-labelledby="s2h">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <p class="part-tag">Step 2 of 3</p>
+        <h2 id="s2h">My focus area</h2>
+      </div>
+    </div>
+    <p class="step-intro">This comes from your ticks. It's a suggestion for where to start, and you can change it.</p>
+
+    <div id="resultEmpty" class="empty-note">Your focus area will appear here once you've ticked a statement.</div>
+
+    <fieldset id="tieBox" hidden>
+      <legend class="field-label">Your ticks came out level. Which one feels more like this week?</legend>
+      <div class="choice-group" id="tieChoices"></div>
+    </fieldset>
+
+    <div class="result-card" id="resultCard" hidden aria-live="polite">
+      <div class="result-label">Start here</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-desc" id="resultDesc"></div>
+      <div class="result-note" id="resultNote" hidden></div>
+    </div>
+
+    <details id="overrideBox" hidden>
+      <summary>Choose a different area</summary>
+      <fieldset>
+        <legend class="sr-only">Choose your focus area</legend>
+        <div class="choice-group" id="overrideChoices"></div>
+      </fieldset>
+    </details>
+  </section>
+
+  <!-- ══════════ STEP 3 ══════════ -->
+  <section class="step" aria-labelledby="s3h" id="step3" hidden>
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <p class="part-tag">Step 3 of 3</p>
+        <h2 id="s3h">My one step</h2>
+      </div>
+    </div>
+    <p class="step-intro">One statement, and the smallest version of it you could do this week.</p>
+
+    <fieldset>
+      <legend class="field-label">Pick one statement to start with</legend>
+      <div class="choice-group" id="stmtChoices"></div>
+    </fieldset>
+    <div class="field" id="ownField" hidden>
+      <label class="field-label" for="ownText">I am someone who…</label>
+      <input type="text" id="ownText" autocomplete="off">
+    </div>
+
+    <fieldset style="margin-top:22px;">
+      <legend class="field-label">How much room do I have this week?</legend>
+      <div class="choice-group">
+        <label class="choice-label"><input type="radio" name="room" value="plenty"><span>Plenty</span></label>
+        <label class="choice-label"><input type="radio" name="room" value="some"><span>Some</span></label>
+        <label class="choice-label"><input type="radio" name="room" value="little"><span>Very little</span></label>
+      </div>
+    </fieldset>
+    <div class="info-box" id="roomHint" hidden></div>
+
+    <div class="field" style="margin-top:22px;">
+      <label class="field-label" for="smallest">My smallest weekly version</label>
+      <p class="field-hint">What would this look like once this week, on an ordinary day?</p>
+      <textarea id="smallest"></textarea>
+      <div class="example">
+        <strong>Example.</strong> "I am someone who keeps small promises to myself" becomes "On Sunday evening I write down one thing I'll do on Monday, and I do it."
+      </div>
+    </div>
+
+    <h3>Ready for the share thread</h3>
+    <div class="share-box">
+      <div class="share-text" id="shareText"></div>
+      <label class="check-label">
+        <input type="checkbox" id="includeOthers">
+        <span>Add my other ticked statements</span>
+      </label>
+      <div class="share-actions">
+        <button class="btn btn-primary" type="button" id="copyBtn">Copy</button>
+        <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="end-actions">
+    <button class="btn btn-secondary" type="button" id="resetBtn">Reset answers</button>
+    <button class="btn btn-primary" type="button" onclick="window.print()">Save as PDF</button>
+  </div>
+
+</main>
+
+<script>
+  const STORAGE_KEY = 'ndw_who_am_i_becoming_v1';
+  const MAX_TICKS = 8;
+  const STEM = 'I am someone who ';
+
+  const AREAS = [
+    { id: 'habits', name: 'Habits and follow-through',
+      desc: 'Small steps that fit your real weeks, and stick.',
+      items: ['keeps small promises to myself', 'picks one step that fits this week',
+              'has a backup version for hard days', 'looks back kindly at what worked'] },
+    { id: 'relationships', name: 'Relationships',
+      desc: 'Being more yourself with the people around you.',
+      items: ['lets people see the real me', 'says yes only when I mean it',
+              'hears feedback and stays steady', 'has people I can be honest with'] },
+    { id: 'energy', name: 'Energy and recovery',
+      desc: 'Having enough left for yourself, and recovering properly.',
+      items: ['ends the day with something left for myself', 'takes real breaks',
+              'rests without guilt', 'notices my limits early and acts on them'] },
+    { id: 'support', name: 'Support and adjustments',
+      desc: 'Setting things up so they work with your brain.',
+      items: ['knows what helps me do my best work', 'sets up my space to suit me',
+              'uses tools and supports freely', 'accepts help when it\'s offered'] },
+    { id: 'speaking', name: 'Speaking up',
+      desc: 'Saying what you need, in your own way.',
+      items: ['says what I need in one clear sentence', 'asks for what would help',
+              'chooses who I tell and how much', 'says no and stays kind'] },
+    { id: 'work', name: 'Work that fits',
+      desc: 'Finding or shaping work that suits you.',
+      items: ['does work that uses what I\'m good at', 'knows what I\'m looking for in a role',
+              'chooses work by how it feels to do', 'tries things out before big decisions'] }
+  ];
+
+  const ROOM_HINTS = {
+    plenty: 'Even with plenty of room, keep it to one step. One step done is worth more than ten planned.',
+    some: 'Choose something that needs very little deciding on the day.',
+    little: 'With very little room, the smallest version might be taking one thing away. For example: cancel one thing that can wait.'
+  };
+
+  const $ = id => document.getElementById(id);
+  const areaById = id => AREAS.find(a => a.id === id);
+  const itemText = key => { const [a, i] = key.split(':'); return areaById(a).items[+i]; };
+
+  let state = { ticks: [], override: '', tie: '', stmt: '', own: '', room: '', smallest: '', others: false };
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') state = Object.assign(state, saved);
+    } catch (e) {}
+    if (!Array.isArray(state.ticks)) state.ticks = [];
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ── Step 1 ── */
+  function buildGroups() {
+    $('groups').innerHTML = AREAS.map((a, n) => `
+      <fieldset class="card">
+        <legend class="sr-only">Statements, group ${n + 1} of ${AREAS.length}</legend>
+        <p class="stem" aria-hidden="true">I am someone who…</p>
+        <div class="tiles">
+          ${a.items.map((t, i) => `
+            <label class="tile">
+              <input type="checkbox" class="tick" value="${a.id}:${i}" aria-label="${STEM}${t}">
+              <span>${t}</span>
+            </label>`).join('')}
+        </div>
+      </fieldset>`).join('');
+  }
+
+  function syncTicks() {
+    const full = state.ticks.length >= MAX_TICKS;
+    document.querySelectorAll('.tick').forEach(el => {
+      el.checked = state.ticks.includes(el.value);
+      el.disabled = full && !el.checked;
+    });
+    const n = state.ticks.length;
+    const dots = Array.from({ length: MAX_TICKS }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('');
+    const msg = full ? `${MAX_TICKS} of ${MAX_TICKS} chosen. Untick one to swap.` : `${n} of ${MAX_TICKS} chosen`;
+    $('tickCount').innerHTML = `<span class="dots" aria-hidden="true">${dots}</span><span>${msg}</span>`;
+  }
+
+  /* ── Step 2 ── */
+  function counts() {
+    const c = {};
+    AREAS.forEach(a => c[a.id] = 0);
+    state.ticks.forEach(k => c[k.split(':')[0]]++);
+    return c;
+  }
+
+  function focus() {
+    const c = counts();
+    const max = Math.max(...Object.values(c));
+    const tied = max > 0 ? AREAS.filter(a => c[a.id] === max).map(a => a.id) : [];
+    let area = '';
+    if (state.override) area = state.override;
+    else if (tied.length === 1) area = tied[0];
+    else if (tied.includes(state.tie)) area = state.tie;
+    const close = (!state.override && tied.length === 1 && max >= 3)
+      ? AREAS.filter(a => c[a.id] === max - 1).map(a => a.name) : [];
+    return { area, tied, close };
+  }
+
+  function radio(name, value, label, sub, checked) {
+    return `<label class="choice-label"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}>
+      <span>${label}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+  }
+
+  function renderResult() {
+    const { area, tied, close } = focus();
+    const any = state.ticks.length > 0 || !!state.override;
+
+    $('resultEmpty').hidden = any;
+    $('overrideBox').hidden = !any;
+
+    const showTie = !state.override && tied.length > 1;
+    $('tieBox').hidden = !showTie;
+    if (showTie) {
+      $('tieChoices').innerHTML = tied.map(id => {
+        const a = areaById(id);
+        return radio('tie', id, a.name, a.desc, state.tie === id);
+      }).join('');
+    }
+
+    $('resultCard').hidden = !area;
+    if (area) {
+      const a = areaById(area);
+      $('resultName').textContent = a.name;
+      $('resultDesc').textContent = a.desc;
+      $('resultNote').hidden = close.length === 0;
+      if (close.length) $('resultNote').textContent = 'Close behind: ' + close.join(', ') + '.';
+    }
+
+    $('overrideChoices').innerHTML =
+      radio('override', '', 'Go by my ticks', '', !state.override) +
+      AREAS.map(a => radio('override', a.id, a.name, a.desc, state.override === a.id)).join('');
+
+    $('step3').hidden = !area;
+    return area;
+  }
+
+  /* ── Step 3 ── */
+  function renderStatements(area) {
+    if (!area) return;
+    const a = areaById(area);
+    let keys = state.ticks.filter(k => k.startsWith(area + ':'));
+    if (!keys.length) keys = a.items.map((_, i) => `${area}:${i}`);
+    if (state.stmt !== 'own' && !keys.includes(state.stmt)) state.stmt = keys.length === 1 ? keys[0] : '';
+    $('stmtChoices').innerHTML =
+      keys.map(k => radio('stmt', k, STEM + itemText(k), '', state.stmt === k)).join('') +
+      radio('stmt', 'own', 'I\'ll write my own', '', state.stmt === 'own');
+    $('ownField').hidden = state.stmt !== 'own';
+  }
+
+  function chosenStatement() {
+    if (state.stmt === 'own') return state.own.trim() ? STEM + state.own.trim() : '';
+    return state.stmt ? STEM + itemText(state.stmt) : '';
+  }
+
+  function renderShare(area) {
+    $('roomHint').hidden = !state.room;
+    if (state.room) $('roomHint').textContent = ROOM_HINTS[state.room];
+    if (!area) return;
+    const lines = [
+      'Area: ' + areaById(area).name,
+      chosenStatement() || 'I am someone who…',
+      'My smallest weekly version: ' + (state.smallest.trim() || '…')
+    ];
+    if (state.others) {
+      const rest = state.ticks.filter(k => k !== state.stmt).map(itemText);
+      if (rest.length) lines.push('Also on my list: ' + rest.join('; '));
+    }
+    $('shareText').textContent = lines.join('\n');
+  }
+
+  function render(rebuildStatements) {
+    syncTicks();
+    const area = renderResult();
+    if (rebuildStatements) renderStatements(area);
+    renderShare(area);
+    save();
+  }
+
+  /* ── Events ── */
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.classList.contains('tick')) {
+      if (el.checked && state.ticks.length < MAX_TICKS) state.ticks.push(el.value);
+      else state.ticks = state.ticks.filter(k => k !== el.value);
+      render(true);
+    } else if (el.name === 'tie') { state.tie = el.value; render(true); }
+    else if (el.name === 'override') { state.override = el.value; render(true); }
+    else if (el.name === 'stmt') {
+      state.stmt = el.value;
+      $('ownField').hidden = state.stmt !== 'own';
+      if (state.stmt === 'own') $('ownText').focus();
+      render(false);
+    }
+    else if (el.name === 'room') { state.room = el.value; render(false); }
+    else if (el.id === 'includeOthers') { state.others = el.checked; render(false); }
+  });
+
+  $('ownText').addEventListener('input', e => { state.own = e.target.value; render(false); });
+  $('smallest').addEventListener('input', e => { state.smallest = e.target.value; render(false); });
+
+  $('copyBtn').addEventListener('click', async () => {
+    const text = $('shareText').textContent;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents($('shareText'));
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+    }
+    $('copyStatus').textContent = ok ? 'Copied. Paste it into the thread.' : 'Select the text above and copy it.';
+    setTimeout(() => { $('copyStatus').textContent = ''; }, 4000);
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Clear all your answers on this worksheet? This can\'t be undone.')) return;
+    state = { ticks: [], override: '', tie: '', stmt: '', own: '', room: '', smallest: '', others: false };
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    applyFields();
+    render(true);
+    $('main').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function applyFields() {
+    $('ownText').value = state.own;
+    $('smallest').value = state.smallest;
+    $('includeOthers').checked = !!state.others;
+    document.querySelectorAll('input[name="room"]').forEach(el => { el.checked = el.value === state.room; });
+  }
+
+  load();
+  buildGroups();
+  applyFields();
+  render(true);
+</script>
+
+<footer style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 24px;font-size:0.75rem;color:#777;border-top:1px solid #e8e4f0;background:#fff;z-index:99;">
+  &copy; <script>document.write(new Date().getFullYear())</script> <a href="https://community.neurodiversity.works" target="_blank" rel="noopener noreferrer" style="color:#5F38D8;text-decoration:none;font-weight:600;">Neurodiversity Works</a>. All rights reserved.
+</footer>
+</body>
+</html>

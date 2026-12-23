@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Ask for Adjustments — Worksheet | Neurodiversity Works</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --white: #FFFFFF;
+      --text: #1F3D37;
+      --heading: #222C93;
+      --accent: #5400FF;
+      --lavender: #C6C1D2;
+      --teal: #3A6A70;
+      --warm: #D8CBB8;
+      --border: #B8B3C4;
+      --card-bg: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Accessibility ─────────────────────────────── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute; top: -60px; left: 16px;
+      background: var(--accent); color: #fff;
+      padding: 10px 18px; border-radius: 6px;
+      font-weight: 700; text-decoration: none; z-index: 9999;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* ── Header ───────────────────────────────────── */
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e8e4f0;
+      color: #111;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .brand { font-size: 1.05rem; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+    .brand em { color: #5400FF; font-style: italic; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: #555; margin-top: 2px; font-weight: 400; }
+    .workshop-tag {
+      font-size: 0.82rem; color: #5400FF;
+      border: 1px solid #5400FF;
+      padding: 4px 10px; border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ── Progress ─────────────────────────────────── */
+    .progress-track {
+      height: 5px; background: var(--lavender);
+    }
+    .progress-fill {
+      height: 5px; background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .progress-row {
+      background: var(--white);
+      border-bottom: 1px solid var(--lavender);
+      padding: 8px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .progress-page-name { font-size: 0.85rem; font-weight: 700; color: var(--heading); }
+    .progress-count { font-size: 0.82rem; color: var(--teal); }
+
+    /* ── Main / pages ─────────────────────────────── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 22px 110px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Page header ──────────────────────────────── */
+    .page-header {
+      margin-bottom: 26px;
+      padding-bottom: 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .part-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--heading); line-height: 1.2;
+    }
+    .page-intro {
+      margin-top: 8px; font-size: 0.94rem; color: var(--text);
+    }
+
+    h2 { font-size: 1.1rem; color: var(--heading); margin: 22px 0 10px; }
+    h3 { font-size: 0.96rem; font-weight: 700; color: var(--text); margin: 14px 0 6px; }
+
+    /* ── Boxes ────────────────────────────────────── */
+    .info-box {
+      background: var(--white);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.91rem;
+    }
+    .info-box p + p { margin-top: 6px; }
+
+    .quote-box {
+      background: #EDE9F6;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-style: italic;
+      font-size: 0.91rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .legal-note {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: var(--teal);
+      margin: 14px 0;
+    }
+
+    .warning-box {
+      background: #FFF5F5;
+      border: 2px solid #B71C1C;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.89rem;
+    }
+    .warning-box strong { color: #B71C1C; }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--lavender));
+      border-radius: 2px;
+      margin: 24px 0;
+    }
+
+    /* ── Radio / checkbox choices ─────────────────── */
+    .choice-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .choice-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.91rem;
+      line-height: 1.45;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .choice-label:hover { border-color: var(--accent); background: var(--white); }
+    .choice-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 18px; height: 18px;
+      accent-color: var(--accent);
+    }
+    .choice-label:has(input:checked) {
+      border-color: var(--accent); background: var(--white);
+    }
+    .choice-label:has(input:checked) span { font-weight: 600; }
+
+    /* ── 4-option response scale ──────────────────── */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 480px) {
+      .scale-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .scale-label {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 5px; cursor: pointer;
+      padding: 10px 6px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.84rem; text-align: center;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .scale-label:hover { border-color: var(--accent); background: var(--white); }
+    .scale-label input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .scale-label:has(input:checked) {
+      border-color: var(--accent); background: var(--white); font-weight: 700;
+    }
+
+    /* ── Score 1–5 ────────────────────────────────── */
+    .score-row { display: flex; gap: 8px; margin-top: 8px; }
+    .score-label {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; cursor: pointer;
+      width: 46px; padding: 8px 4px;
+      border: 2px solid var(--border); border-radius: 8px;
+      background: var(--bg); font-size: 1rem; font-weight: 700;
+      text-align: center; transition: border-color 0.14s, background 0.14s;
+    }
+    .score-label:hover { border-color: var(--accent); }
+    .score-label input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .score-label:has(input:checked) {
+      background: var(--accent); border-color: var(--accent); color: var(--white);
+    }
+
+    /* ── Checklist ────────────────────────────────── */
+    .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .check-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; font-size: 0.91rem; padding: 7px 0;
+      border-bottom: 1px solid var(--lavender);
+    }
+    .checklist li:last-child .check-label { border-bottom: none; }
+    .check-label input {
+      flex-shrink: 0; margin-top: 3px;
+      width: 18px; height: 18px; accent-color: var(--accent);
+    }
+
+    /* ── Textarea / text input ────────────────────── */
+    .field { margin: 16px 0; }
+    .field-label {
+      display: block; font-weight: 700; font-size: 0.91rem;
+      margin-bottom: 5px; color: var(--text);
+    }
+    .field-hint {
+      font-size: 0.82rem; color: var(--teal);
+      margin-bottom: 6px; font-style: italic;
+    }
+    textarea, input[type="text"] {
+      width: 100%; padding: 10px 13px;
+      border: 2px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.91rem; color: var(--text);
+      background: var(--white); resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 80px; }
+
+    /* ── Question card ────────────────────────────── */
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px; margin: 14px 0;
+    }
+    .q-num {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 4px;
+    }
+    .q-text { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .q-hint { font-size: 0.84rem; color: var(--teal); margin-bottom: 10px; font-style: italic; }
+
+    /* ── Urgency-style cards (reused for step cards) ─ */
+    .urgency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    @media (max-width: 480px) { .urgency-grid { grid-template-columns: 1fr; } }
+    .urgency-label {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; cursor: pointer;
+      padding: 14px 10px;
+      border: 2px solid var(--border); border-radius: 10px;
+      background: var(--bg); text-align: center;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .urgency-label:hover { border-color: var(--accent); background: var(--white); }
+    .urgency-label:has(input:checked) { border-color: var(--accent); background: var(--white); }
+    .urgency-label input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .urgency-tag {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    }
+    .urgency-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .urgency-desc { font-size: 0.78rem; color: var(--teal); }
+
+    /* ── 2×2 / comparison grid ────────────────────── */
+    .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    @media (max-width: 480px) { .matrix { grid-template-columns: 1fr; } }
+    .matrix-cell {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px;
+    }
+    .matrix-cell-title {
+      font-size: 0.73rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--teal); margin-bottom: 4px;
+    }
+    .matrix-cell-body { font-size: 0.85rem; color: var(--text); }
+
+    /* ── Route / barrier→change cards ─────────────── */
+    .route-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; margin: 8px 0;
+    }
+    .route-title { font-weight: 700; color: var(--heading); font-size: 0.93rem; margin-bottom: 4px; }
+    .route-desc { font-size: 0.86rem; color: var(--text); line-height: 1.5; }
+
+    /* ── Outcome list (cover) ─────────────────────── */
+    .outcome-list { display: flex; flex-direction: column; gap: 0; }
+    .outcome-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--lavender);
+      font-size: 0.91rem;
+    }
+    .outcome-item:last-child { border-bottom: none; }
+    .outcome-num {
+      flex-shrink: 0; width: 24px; height: 24px;
+      background: var(--accent); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700;
+    }
+
+    /* ── 3-column pillar ──────────────────────────── */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 500px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-align: center;
+    }
+    .pillar-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+    .pillar-title { font-weight: 700; font-size: 0.9rem; color: var(--heading); }
+    .pillar-desc { font-size: 0.8rem; color: var(--teal); margin-top: 4px; }
+
+    /* ── Nav bar ──────────────────────────────────── */
+    .nav-bar {
+      position: fixed; bottom: 34px; left: 0; right: 0;
+      background: var(--white);
+      border-top: 2px solid var(--lavender);
+      border-bottom: 1px solid var(--lavender);
+      padding: 12px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; z-index: 100;
+    }
+    .btn {
+      padding: 11px 22px; border: none; border-radius: 8px;
+      font-family: inherit; font-size: 0.91rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #4400cc; }
+    .btn-secondary {
+      background: var(--bg); color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.38; cursor: default; }
+    .nav-count { font-size: 0.84rem; color: var(--teal); font-weight: 700; }
+
+    /* ── Print ────────────────────────────────────── */
+    @media print {
+      .nav-bar, .progress-track, .progress-row, .skip-link, .save-prompt, footer { display: none !important; }
+      .page { display: block !important; page-break-after: always; break-after: page; }
+      .page:last-of-type { page-break-after: avoid; break-after: avoid; }
+      main { padding: 16px 24px 24px; max-width: 100%; }
+      body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      textarea, input[type="text"] { border: 1px solid #B8B3C4 !important; background: white !important; }
+      .choice-label, .check-label { border: 1px solid #B8B3C4 !important; }
+      .scale-label, .score-label { border: 1px solid #B8B3C4 !important; }
+      .urgency-label { border: 1px solid #B8B3C4 !important; }
+      a[href]::after { content: none !important; }
+    }
+
+    /* ── Save prompt (last page only) ──────────────── */
+    .save-prompt {
+      margin-top: 28px;
+      padding: 20px 22px;
+      background: var(--white);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .save-prompt p {
+      font-size: 0.91rem;
+      color: var(--text);
+      margin: 0;
+      flex: 1;
+    }
+    .save-prompt p strong { color: var(--heading); }
+    .btn-pdf {
+      padding: 12px 22px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-pdf:hover { background: #4400cc; }
+    .btn-pdf:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to worksheet content</a>
+
+<header>
+  <div class="header-left">
+    <img src="data:image/png;base64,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" width="42" height="42" alt="Neurodiversity Works logo" style="display:block;flex-shrink:0;">
+    <div>
+      <div class="brand">Neurodiversity <em>Works</em></div>
+      <div class="brand-sub">How to Ask for Adjustments</div>
+    </div>
+  </div>
+  <div class="workshop-tag">Workshop Worksheet</div>
+</header>
+
+<div class="progress-track" role="progressbar" aria-label="Worksheet progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+  <div class="progress-fill" id="progressFill" style="width:0%"></div>
+</div>
+
+<div class="progress-row">
+  <span class="progress-page-name" id="pageName" aria-live="polite" aria-atomic="true">Introduction</span>
+  <span class="progress-count" id="pageCount">Page 1 of 16</span>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 0 · INTRODUCTION
+  ════════════════════════════════════════════════ -->
+  <section class="page active" id="p0" aria-label="Introduction">
+    <div class="page-header">
+      <p class="part-tag">Workshop Worksheet</p>
+      <h1>How to Ask for Adjustments</h1>
+      <p class="page-intro">A step-by-step guide to identify a workplace barrier, match it to a fitting adjustment, and build a request your manager can actually act on.</p>
+    </div>
+
+    <div class="info-box">
+      <p>This worksheet follows the "How to Ask for Adjustments at Work" workshop. Work through each page at your own pace — pause, reflect, and return at any time.</p>
+      <p>You don't need a perfect solution before you're allowed to start. You need one real barrier to work through, step by step.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">By the end of this worksheet, you will have:</h2>
+      <div class="outcome-list">
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">1</div><span>Identified one specific workplace barrier — not just "I find this overwhelming"</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">2</div><span>Described its impact on your work, and on your health or energy</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">3</div><span>Matched an adjustment idea to that barrier — not just to a diagnosis</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">4</div><span>Chosen how you want to communicate, and how you'll open the conversation</span></div>
+        <div class="outcome-item"><div class="outcome-num" aria-hidden="true">5</div><span>Built a complete request: situation, barrier, change, benefit and review</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:0.88rem;color:var(--teal);margin-top:18px;">You do not need to work out every adjustment you might ever need, a formal diagnosis, or a guarantee of the "right" words. You just need to be willing to look at one real barrier.</p>
+
+    <p style="font-size:0.88rem;margin-top:14px;">Have your notes ready — or use the text boxes on each page. Use the <strong>Next</strong> button below to move through the worksheet one section at a time.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 1 · SETTING THE SCENE
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p1" aria-label="Setting the Scene">
+    <div class="page-header">
+      <p class="part-tag">Setting the Scene</p>
+      <h1>Asking for support is not admitting failure</h1>
+      <p class="page-intro">Before you build a request, it helps to put down some of the pressure you might be carrying into this conversation.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Meet Maya</h2>
+      <p style="font-size:0.9rem;">Maya had been struggling at work for months — instructions changing mid-meeting, competing priorities from different people, late nights because she was sure she'd missed something.</p>
+      <p style="font-size:0.9rem;margin-top:8px;">When she finally raised it, her manager said: <em>"That's absolutely fine. What adjustment do you need?"</em> Her mind went blank. She had never been asked to identify the problem, think of a solution, and explain it clearly — all under the pressure of a real meeting. So she said, "I think I just need a bit more flexibility." Her manager said, "Of course, just let me know." They both left feeling like something had been offered. Nothing changed.</p>
+      <p style="font-size:0.9rem;margin-top:8px;font-weight:700;color:var(--heading);">Maya didn't fail to advocate for herself. She was asked an enormous question with no real process to answer it. That's the process this worksheet walks you through.</p>
+    </div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>Which of these thoughts sound familiar?</h2>
+    <p style="font-size:0.85rem;color:var(--teal);margin-bottom:10px;">Tick anything that resonates. There's no scoring here — it's just useful to notice what's in the room with you.</p>
+    <ul class="checklist" aria-label="Familiar thoughts checklist">
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="cause"><span>What is causing the problem?</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="genuine"><span>Is this a genuine access need, or am I just not coping well enough?</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="what-ask"><span>What adjustment should I ask for?</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="disclose"><span>How much do I need to disclose?</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="capable"><span>Will they think I can't do the job?</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="familiar" value="word-badly"><span>What if I word it badly, ask for the wrong thing, or they say no?</span></label></li>
+    </ul>
+
+    <div class="quote-box">Everyone is shown the same training video, but not everyone can access the information in the same way. Adding captions doesn't lower the standard or give someone an unfair advantage — it gives them access to the same content. Adjustments work on the same principle: the expectation stays the same, the route to meeting it changes.</div>
+
+    <div class="info-box">
+      <p>Many neurodivergent people feel guilty even bringing up a need — worried that asking means making excuses, expecting special treatment, or admitting they haven't tried hard enough.</p>
+      <p>An adjustment does not remove responsibility. It can make it possible to meet that responsibility without spending unsustainable energy working around a barrier nobody else can see.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 2 · PART ONE — THE SITUATION
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p2" aria-label="Part One: Find the situation">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Step 1 — Where and when does the difficulty happen?</h1>
+      <p class="page-intro">Zoom in further than "I find work overwhelming." That may be true, but it likely contains several different barriers.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Ask yourself: Where does this tend to happen? When does it happen? During which task, interaction, or part of the working day?</p>
+      <p>It might happen when priorities change, during an unstructured meeting, in a noisy workspace, or when you're expected to respond immediately.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Case study: Sam</h3>
+      <p style="font-size:0.9rem;">Sam is experienced and good at their job. The trouble is that work and changing priorities arrive through several different channels. Monday: a report is the main priority. Tuesday: their manager mentions a client presentation has become more urgent. Wednesday: a senior colleague asks why Sam hasn't progressed a separate piece of work. Some requests arrive by email, some in Teams, others in meetings or hallway conversations.</p>
+      <p style="font-size:0.9rem;margin-top:8px;">Sam starts working longer hours to keep everything moving, makes more lists, tries a different productivity app, and checks messages constantly in case something has changed — quietly blaming themselves for being disorganised. Eventually, Sam's manager suggests time-management training.</p>
+    </div>
+
+    <div class="quote-box">For Sam, the situation is: "When several people make or change requests through different channels."</div>
+
+    <div class="field">
+      <label class="field-label" for="situation">My situation:</label>
+      <p class="field-hint">You don't need to solve it yet — just identify where and when it happens.</p>
+      <textarea id="situation" rows="4" placeholder="It tends to happen when… during…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 3 · PART ONE — NAME THE BARRIER
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p3" aria-label="Part One: Name the barrier">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Step 2 — What makes that situation harder?</h1>
+      <p class="page-intro">That feature is the barrier. Describe what's happening without turning it into a judgement about yourself.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div class="card" style="margin:0;">
+        <strong style="font-size:0.86rem;color:var(--teal);">Instead of:</strong>
+        <p style="font-size:0.88rem;margin-top:4px;font-style:italic;">"I am terrible in meetings."</p>
+      </div>
+      <div class="card" style="margin:0;">
+        <strong style="font-size:0.86rem;color:var(--heading);">You might identify:</strong>
+        <p style="font-size:0.88rem;margin-top:4px;">"I find it difficult to process a new question, organise my thoughts and give a complete verbal answer immediately."</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div class="card" style="margin:0;">
+        <strong style="font-size:0.86rem;color:var(--teal);">Instead of:</strong>
+        <p style="font-size:0.88rem;margin-top:4px;font-style:italic;">"I cannot cope with the office."</p>
+      </div>
+      <div class="card" style="margin:0;">
+        <strong style="font-size:0.86rem;color:var(--heading);">You might identify:</strong>
+        <p style="font-size:0.88rem;margin-top:4px;">"Unpredictable noise and movement make it difficult for me to sustain concentration on detailed work."</p>
+      </div>
+    </div>
+
+    <div class="quote-box">For Sam, the barrier is: "When priorities change through several conversations, there is no single place confirming which task is now most urgent."</div>
+
+    <div class="field">
+      <label class="field-label" for="barrier">My barrier:</label>
+      <p class="field-hint">Use the template: "When ______ happens, it becomes difficult to ______."</p>
+      <textarea id="barrier" rows="4" placeholder="When… happens, it becomes difficult to…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 4 · PART ONE — DESCRIBE THE IMPACT
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p4" aria-label="Part One: Describe the impact">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Step 3 — What happens as a result?</h1>
+      <p class="page-intro">Once you've identified the barrier, ask what happens as a result — on the work, on your health and energy, or on both.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Explaining the effect on the work can make the barrier easier for a manager to understand. But you do not have to make the case that your wellbeing only matters when it affects productivity — the health and energy cost of compensating matters on its own terms.</p>
+    </div>
+
+    <div class="quote-box">For Sam: "They may continue working on something that is no longer the most urgent task, or spend additional hours trying to progress everything at once."</div>
+
+    <div class="field">
+      <label class="field-label" for="impact-work">Impact on my work:</label>
+      <textarea id="impact-work" rows="3" placeholder="What happens to the work as a result of this barrier?"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="impact-health">Impact on my health or energy:</label>
+      <textarea id="impact-health" rows="3" placeholder="What does compensating for this barrier cost you?"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 5 · PART ONE — MATCH THE ADJUSTMENT
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p5" aria-label="Part One: Match the adjustment">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Step 4 — What change would reduce this barrier?</h1>
+      <p class="page-intro">Two people with the same diagnosis may need different changes. Two people with different diagnoses may benefit from the same adjustment.</p>
+    </div>
+
+    <div class="info-box">
+      <p>The useful question isn't: "What adjustments do people with my condition normally get?"</p>
+      <p>It's: "What change would reduce this particular barrier?"</p>
+    </div>
+
+    <h2>A few examples — illustrations, not prescriptions</h2>
+    <div class="route-card">
+      <div class="route-title">Barrier: Unclear priority order</div>
+      <div class="route-desc">Possible change: confirming priorities in writing.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Barrier: Sensory input</div>
+      <div class="route-desc">Possible change: a quieter space or noise-cancelling headphones.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Barrier: Sudden changes</div>
+      <div class="route-desc">Possible change: advance notice.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Barrier: Processing and responding at once</div>
+      <div class="route-desc">Possible change: a delayed response window.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Barrier: Isolation</div>
+      <div class="route-desc">Possible change: a named mentor or regular check-in.</div>
+    </div>
+
+    <div class="field" style="margin-top:20px;">
+      <label class="field-label" for="adjustment-idea">The change that would reduce my barrier:</label>
+      <p class="field-hint">Let the barrier decide, not the diagnosis.</p>
+      <textarea id="adjustment-idea" rows="4" placeholder="What change would reduce or remove the barrier you named?"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 6 · PART ONE — NO PERFECT SOLUTION
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p6" aria-label="Part One: You don't need the perfect solution">
+    <div class="page-header">
+      <p class="part-tag">Part One: Understand the Barrier</p>
+      <h1>Step 5 — You don't need the perfect solution</h1>
+      <p class="page-intro">You may not know exactly what will work. That does not mean you are not ready to begin the conversation.</p>
+    </div>
+
+    <div class="info-box">
+      <p>It can help to think about three things: What would you ideally like to happen? Is there another change that could address the same barrier? Would a trial help you find out what works in practice?</p>
+    </div>
+
+    <div class="quote-box">"Could we send the questions 24 hours before my supervision meetings for the next month and then review whether it helps?"</div>
+    <div class="quote-box">"Could we protect two meeting-free periods each week for six weeks and review the impact?"</div>
+
+    <p style="font-size:0.88rem;margin:14px 0;">A trial doesn't mean the adjustment has to stay temporary — it's simply one way to gather information when the outcome is uncertain. You may know what helps before you can fully explain why, or find it easier to begin with the impact and work backwards. Start with whichever part feels clearest.</p>
+
+    <div class="field">
+      <label class="field-label" for="ideal-adjustment">My ideal adjustment:</label>
+      <textarea id="ideal-adjustment" rows="3" placeholder="What would you ideally like to happen?"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="alt-adjustment">Another change that could address the same barrier:</label>
+      <textarea id="alt-adjustment" rows="3" placeholder="Is there a second option that could also work?"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="trial-idea">Would a trial help? What would I propose, and for how long?</label>
+      <textarea id="trial-idea" rows="3" placeholder="e.g. Could we try this for four weeks and then review?"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 7 · PART TWO — CHOOSE YOUR CONDITIONS
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p7" aria-label="Part Two: Choose your conditions">
+    <div class="page-header">
+      <p class="part-tag">Part Two: Prepare to Communicate</p>
+      <h1>Before the words — choose the conditions</h1>
+      <p class="page-intro">The conversation itself may need access support. Think about what would help you communicate clearly before you decide exactly what to say.</p>
+    </div>
+
+    <h2>How would I communicate best?</h2>
+    <fieldset style="border:none;padding:0;">
+      <legend style="font-size:0.93rem;font-weight:700;color:var(--text);margin-bottom:10px;">I would communicate better:</legend>
+      <div class="choice-group">
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="writing">
+          <span><strong>In writing</strong> — I want to send my thoughts and be able to word them carefully.</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="meeting">
+          <span><strong>In a scheduled meeting</strong> — I'd rather talk it through directly, at a planned time.</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="comm-format" value="both">
+          <span><strong>A mix</strong> — writing first, so I can send my main points in advance, followed by a conversation.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>What support would help me take part?</h2>
+    <ul class="checklist" aria-label="Communication support checklist">
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="advance"><span>Sending my main points in advance</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="notes"><span>Having notes or a script with me</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="someone"><span>Bringing someone with me</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="processing"><span>Knowing I can ask for processing time</span></label></li>
+      <li><label class="check-label"><input type="checkbox" name="comm-support" value="pause"><span>Knowing I can pause if I become overloaded</span></label></li>
+    </ul>
+
+    <div class="quote-box">"I have brought some notes because I want to explain this clearly."</div>
+    <div class="quote-box">"I would like some time to think about that before I respond."</div>
+    <div class="quote-box">"I am becoming overloaded. Could we pause and come back to this?"</div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 8 · PART TWO — HOW TO OPEN
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p8" aria-label="Part Two: How to open the conversation">
+    <div class="page-header">
+      <p class="part-tag">Part Two: Prepare to Communicate</p>
+      <h1>How to open the conversation</h1>
+      <p class="page-intro">You don't have to explain everything in the first sentence. The aim is simply to create space for a proper conversation.</p>
+    </div>
+
+    <div class="route-card">
+      <div class="route-title">If writing feels easier</div>
+      <div class="route-desc">"Could we arrange time to discuss a workplace barrier and possible adjustment?" You could add: "I would like to send a short summary beforehand so I can explain it clearly."</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">If you want to raise it verbally</div>
+      <div class="route-desc">"I've noticed something in the way the work is organised that is making part of my role harder. Could we talk it through?"</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">If you're ready to name it as disability-related</div>
+      <div class="route-desc">"I'd like to discuss a disability-related adjustment."</div>
+    </div>
+
+    <div class="info-box" style="margin-top:16px;">
+      <p>These opening lines are not the whole conversation. They're a way to begin it without having to explain your full history, justify everything immediately, or arrive with every answer already worked out.</p>
+      <p>You're opening a planned conversation — and you're allowed to ask for the conditions that will help you take part in it.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="opener">My opener:</label>
+      <textarea id="opener" rows="3" placeholder="Could we arrange some time to discuss…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 9 · PART TWO — DECLARATIVE LANGUAGE
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p9" aria-label="Part Two: Declarative language">
+    <div class="page-header">
+      <p class="part-tag">Part Two: Prepare to Communicate</p>
+      <h1>Share clearly, then ask directly</h1>
+      <p class="page-intro">Declarative language gives information, names a pattern, and makes your reasoning visible — without starting as an apology or a defence.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Useful ways to begin:</p>
+      <p>"I have noticed…" &nbsp;·&nbsp; "I work best when…" &nbsp;·&nbsp; "It would help if…" &nbsp;·&nbsp; "This would make it easier to…" &nbsp;·&nbsp; "The benefit would be…"</p>
+    </div>
+
+    <div class="quote-box">"I have noticed that I work best when expectations are written down, especially when several things are moving at once. I would like a short written summary after meetings. That would help me prioritise accurately and reduce avoidable mistakes."</div>
+
+    <div class="info-box">
+      <p>The important distinction: share the context declaratively, then make the request directly. Declarative language shouldn't make the request so tentative that your manager can't tell whether you're actually asking for something.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="declarative-try">Try it — start with "I have noticed…" or "I work best when…":</label>
+      <textarea id="declarative-try" rows="4" placeholder="I have noticed that… I would like… That would help…"></textarea>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 10 · PART THREE — BUILD YOUR REQUEST
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p10" aria-label="Part Three: Build your request">
+    <div class="page-header">
+      <p class="part-tag">Part Three: Build the Request</p>
+      <h1>From barrier to better work</h1>
+      <p class="page-intro">Five questions turn your thinking into a request someone can act on: situation, barrier, change, benefit and review.</p>
+    </div>
+
+    <div class="outcome-list">
+      <div class="outcome-item"><div class="outcome-num" aria-hidden="true">1</div><span><strong>What is happening?</strong> "I have noticed that when priorities change across several conversations…"</span></div>
+      <div class="outcome-item"><div class="outcome-num" aria-hidden="true">2</div><span><strong>What does it make harder?</strong> "…I can lose track of which task has become most urgent."</span></div>
+      <div class="outcome-item"><div class="outcome-num" aria-hidden="true">3</div><span><strong>What change could help?</strong> "I would like those changes to be confirmed in one written place."</span></div>
+      <div class="outcome-item"><div class="outcome-num" aria-hidden="true">4</div><span><strong>What difference would that make?</strong> "That would help me focus my time on the right work and reduce the risk of progressing the wrong task."</span></div>
+      <div class="outcome-item"><div class="outcome-num" aria-hidden="true">5</div><span><strong>How could it be implemented and reviewed?</strong> "Could we check in on how this is working after three weeks?"</span></div>
+    </div>
+
+    <div class="quote-box">Sam's complete request: "I have noticed that when priorities change via different conversations, I can lose track of which task has become most urgent. I would like changes to be confirmed in one written place, even if it is just a short Teams message. Where requests conflict, it would also help if you could confirm which one I should prioritise. That would help me direct my time towards the right work and reduce the risk of delays elsewhere. Could we try this for four weeks and then review whether it is helping?"</div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>Now build your own</h2>
+    <p style="font-size:0.85rem;color:var(--teal);margin-bottom:10px;">You may not complete every line now — start with whichever part feels clearest. Even one useful sentence is progress.</p>
+
+    <div class="field">
+      <label class="field-label" for="req-situation">"I have noticed that when ______, it becomes difficult to ______."</label>
+      <textarea id="req-situation" rows="2" placeholder="I have noticed that when… it becomes difficult to…"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-affects">"This affects ______."</label>
+      <input type="text" id="req-affects" placeholder="This affects…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-ask">"I am asking for ______."</label>
+      <input type="text" id="req-ask" placeholder="I am asking for…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-benefit">"This would help by ______."</label>
+      <input type="text" id="req-benefit" placeholder="This would help by…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="req-review">"Could we implement or trial this and review it on ______?"</label>
+      <input type="text" id="req-review" placeholder="Could we implement or trial this and review it on…">
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 11 · PART FOUR — HOW MUCH TO DISCLOSE
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p11" aria-label="Part Four: How much to disclose">
+    <div class="page-header">
+      <p class="part-tag">Part Four: Know the Landscape</p>
+      <h1>How much do you need to disclose?</h1>
+      <p class="page-intro">There is no single answer that fits every workplace or situation.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Starting with the barrier, you may only need to explain what's happening and its impact on your work, health or energy. For a formal process, you may need to explain that the request relates to a disability or health condition — an employer may ask for supporting information or suggest an occupational health, workplace health, or disability assessment process, depending on the organisation and country.</p>
+      <p>Ask yourself: what does this person actually need to understand in order to respond to my request? You might name your diagnosis, describe the condition more broadly, or focus on its functional impact at work.</p>
+    </div>
+
+    <div class="legal-note" role="note">
+      <strong>General information only.</strong> In the UK and Australia, this is usually called a reasonable adjustment. In the US and EU, reasonable accommodation is more common — this worksheet uses "adjustment" throughout. The shared principle across all four: support should respond to the individual barrier, not just a diagnostic label. Legal tests (reasonableness, undue hardship, disproportionate burden) and evidence requirements differ by country, and EU rules are implemented through national law. Check guidance for where you work if you need to understand your legal rights.
+    </div>
+
+    <h2>What do I feel comfortable sharing right now?</h2>
+    <fieldset style="border:none;padding:0;">
+      <legend style="font-size:0.93rem;font-weight:700;color:var(--text);margin-bottom:10px;">I feel comfortable:</legend>
+      <div class="choice-group">
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="impact-only">
+          <span><strong>Describing the impact only</strong> — without naming a condition.</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="condition-broad">
+          <span><strong>Describing the impact and mentioning a condition or neurodivergence broadly</strong>.</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="diagnosis">
+          <span><strong>Naming a specific diagnosis</strong>.</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="share-level" value="formal">
+          <span><strong>Sharing whatever is needed for a formal process</strong>, including supporting information.</span>
+        </label>
+      </div>
+    </fieldset>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 12 · PART FOUR — WHO TO APPROACH
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p12" aria-label="Part Four: Who could you approach">
+    <div class="page-header">
+      <p class="part-tag">Part Four: Know the Landscape</p>
+      <h1>Who could you approach?</h1>
+      <p class="page-intro">The safest or most effective route isn't always your direct manager. Think about who has the authority to help, and where you feel safest beginning.</p>
+    </div>
+
+    <div class="route-card">
+      <div class="route-title">Route 1: Your manager</div>
+      <div class="route-desc">Often the most direct route for a straightforward, day-to-day change.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Route 2: HR or People team</div>
+      <div class="route-desc">Useful when there's a formal process, the request affects contractual arrangements, you want the adjustment recorded, or you don't feel safe approaching your manager alone.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Route 3: Occupational or workplace health</div>
+      <div class="route-desc">May assess how a condition affects your work and suggest possible adjustments.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Route 4: Union representative or workplace advocate</div>
+      <div class="route-desc">Can help you prepare, or come with you — particularly important if a performance, capability, grievance or disciplinary process has already begun.</div>
+    </div>
+    <div class="route-card">
+      <div class="route-title">Route 5: Government disability-employment programme or specialist provider</div>
+      <div class="route-desc">Where available, may offer funding, equipment, coaching, or other practical support.</div>
+    </div>
+
+    <div class="info-box" style="margin-top:16px;">
+      <p>If you haven't yet worked through whether, when and how to disclose, the "Should You Disclose?" workshop and worksheet cover that decision in more detail.</p>
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+      <label class="field-label" for="primary-route">My primary route:</label>
+      <input type="text" id="primary-route" placeholder="e.g. My manager / HR / Union representative…">
+    </div>
+    <div class="field">
+      <label class="field-label" for="backup-route">My backup route:</label>
+      <p class="field-hint">Your backup matters because your first contact may not be able to resolve the issue.</p>
+      <input type="text" id="backup-route" placeholder="e.g. If that doesn't work, I will…">
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 13 · PART FIVE — SHARED RESPONSIBILITY
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p13" aria-label="Part Five: This is a shared responsibility">
+    <div class="page-header">
+      <p class="part-tag">Part Five: Handle the Response</p>
+      <h1>This is a shared responsibility</h1>
+      <p class="page-intro">Preparing can help you feel clearer and more grounded. But this conversation is not an exam in self-advocacy.</p>
+    </div>
+
+    <div class="info-box">
+      <p>Your manager also has a role: to listen without immediately making assumptions; to ask questions that help clarify the need rather than making you feel interrogated; to check they've understood what you mean; to allow you processing time; and to explore possible adjustments with you rather than simply delivering a verdict.</p>
+    </div>
+
+    <h2>If you feel misunderstood, or need more time</h2>
+    <div class="quote-box">"I do not think I have explained that clearly yet. Could I try again in a different way?"</div>
+    <div class="quote-box">"Before we move on, could you tell me what you understand the barrier to be?"</div>
+    <div class="quote-box">"Could I send a written summary after this meeting?"</div>
+    <div class="quote-box">"I need some time to process that option before I respond."</div>
+    <div class="quote-box">"I am not able to make a decision about that in this meeting. Could you send it to me in writing?"</div>
+
+    <p style="font-size:0.88rem;margin-top:12px;">The goal is not to perform a flawless explanation. It's to create enough shared understanding for the barrier and possible support to be explored fairly. And if that shared process does not happen, it does not automatically mean that you asked badly.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 14 · PART FIVE — ALTERNATIVE OR NO
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p14" aria-label="Part Five: If they suggest something different, or say no">
+    <div class="page-header">
+      <p class="part-tag">Part Five: Handle the Response</p>
+      <h1>If they suggest something different — or say no</h1>
+      <p class="page-intro">Even a very clear request cannot guarantee a fair response. But it can help you ask useful follow-up questions.</p>
+    </div>
+
+    <h2>If they suggest an alternative</h2>
+    <div class="info-box">
+      <p>Go back to the barrier. If someone asks to work from home full-time because the office is overwhelming, and the employer says the role can't be entirely remote, the next step is to ask: is it the commute, hot-desking, noise, lighting, interruptions, or having nowhere quiet for detailed work? Once the barrier is clearer, other possibilities may appear: some home-working days, a fixed quieter desk, noise-reducing headphones, protected focus periods, or access to a private room.</p>
+    </div>
+    <div class="quote-box">"Does this alternative address the same barrier?" An adjustment that's convenient for the organisation but doesn't reduce the disadvantage is not an effective solution.</div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>If they say no</h2>
+    <p style="font-size:0.88rem;margin-bottom:10px;">Sometimes the answer will be no, or "We do not normally allow this", "That would not be fair to everyone else", or "We need more information." Useful follow-up questions include:</p>
+    <ul class="checklist" aria-label="Follow-up questions if the answer is no">
+      <li><label class="check-label"><input type="checkbox"><span>"What is the specific concern about this request?"</span></label></li>
+      <li><label class="check-label"><input type="checkbox"><span>"Which part is considered unworkable?"</span></label></li>
+      <li><label class="check-label"><input type="checkbox"><span>"Is there another way we could address the same barrier?"</span></label></li>
+      <li><label class="check-label"><input type="checkbox"><span>"Could we try it temporarily?"</span></label></li>
+      <li><label class="check-label"><input type="checkbox"><span>"Would input from an occupational or workplace health professional help?"</span></label></li>
+      <li><label class="check-label"><input type="checkbox"><span>"Could you confirm the decision and the reasons in writing?"</span></label></li>
+    </ul>
+
+    <div class="warning-box" role="note">
+      <strong>If it stalls:</strong> If the organisation refuses to engage, repeatedly fails to implement agreed support, or you believe you are experiencing disability discrimination, get advice relevant to where you work — a union, a disability rights or employment service, a workplace advocate, an employment lawyer, or the relevant national equality or employment body.
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE 15 · PART SIX — MAKE IT STICK & NEXT STEP
+  ════════════════════════════════════════════════ -->
+  <section class="page" id="p15" aria-label="Part Six: Make it stick and your next step">
+    <div class="page-header">
+      <p class="part-tag">Part Six: Make It Stick</p>
+      <h1>Confirm the action, the owner, and the review</h1>
+      <p class="page-intro">A supportive response is not yet an adjustment.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">The manager who said yes</h3>
+      <p style="font-size:0.9rem;">Leila contributes more easily when she knows the subject and key questions before a meeting. She explains this to her manager, who responds warmly: "Absolutely. We can make sure agendas go out beforehand." The next meeting has an agenda. The following one doesn't. The team gets busy and the agreement quietly disappears.</p>
+      <p style="font-size:0.9rem;margin-top:8px;">Leila feels awkward raising it again — her manager was kind, and she worries that following up will make her look demanding or ungrateful. But nobody agreed who would send it, when it would arrive, which meetings it covered, or what would happen in urgent situations.</p>
+      <p style="font-size:0.9rem;margin-top:8px;font-weight:700;color:var(--heading);">The adjustment was agreed in principle. It was never properly implemented.</p>
+    </div>
+
+    <div class="info-box">
+      <p>It can help to confirm: What exactly will happen? Who will make it happen? When will it begin? What will happen in exceptions or urgent situations? When will it be reviewed?</p>
+    </div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>Your next step</h2>
+    <div class="field">
+      <label class="field-label" for="next-step">My next step is:</label>
+      <p class="field-hint">Make it specific enough that you'll know when you've done it. Instead of "Look into support" — write "Search the intranet for the adjustments policy on Monday morning." Instead of "Talk to my manager" — write "Draft a three-sentence email asking for a private meeting."</p>
+      <textarea id="next-step" rows="3" placeholder="Write your specific next step here…"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="what-i-need">Before I do it, I need:</label>
+      <textarea id="what-i-need" rows="3" placeholder="Write what you need before you can take this step…"></textarea>
+    </div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <h2>Three things to take with you</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🎯</span>
+        <div class="pillar-title">Barrier</div>
+        <p class="pillar-desc">Start with the barrier, not only the diagnosis.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🗣️</span>
+        <div class="pillar-title">Format</div>
+        <p class="pillar-desc">Choose a communication format that works for you, and share the pattern clearly before you ask.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon" aria-hidden="true">🔁</span>
+        <div class="pillar-title">Review</div>
+        <p class="pillar-desc">Confirm the action, the owner, and the review point.</p>
+      </div>
+    </div>
+
+    <div class="quote-box">Back to Maya: "Could we arrange some time to discuss a workplace barrier and a possible adjustment? I would like to send a short summary beforehand so I can explain it clearly."</div>
+
+    <p style="font-size:0.91rem;font-style:italic;color:var(--text);margin-top:20px;padding:14px 0;border-top:1px solid var(--lavender);">An adjustment conversation is often a process of identifying, testing, recording, and refining what helps. Needs can also change with your role, environment, health, or capacity. That does not mean the original request was wrong — accessibility may need to be revisited.</p>
+
+    <div class="legal-note" role="note" style="margin-top:10px;">
+      This workshop provides general educational information, not legal advice. Employment and disability law varies by jurisdiction and individual circumstances. Seek appropriate local advice if you are facing dismissal, disciplinary action, serious discrimination, retaliation or an urgent risk to your health or safety.
+    </div>
+
+    <div class="save-prompt" role="complementary" aria-label="Save your worksheet">
+      <p><strong>Save your completed worksheet as a PDF.</strong> Your answers will be included — open your browser's Print dialog, choose "Save as PDF", and keep a copy for reference.</p>
+      <button class="btn-pdf" onclick="window.print()" aria-label="Save worksheet as PDF">⬇ Save as PDF</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Navigation -->
+<nav class="nav-bar" aria-label="Worksheet navigation">
+  <button class="btn btn-secondary" id="prevBtn" onclick="changePage(-1)" aria-label="Go to previous page" disabled>← Back</button>
+  <span class="nav-count" aria-hidden="true" id="navCount">1 / 16</span>
+  <button class="btn btn-primary" id="nextBtn" aria-label="Go to next page">Next →</button>
+</nav>
+
+<script>
+  const PAGES = 16;
+  const PAGE_NAMES = [
+    "Introduction",
+    "Setting the Scene",
+    "Part 1: Find the Situation",
+    "Part 1: Name the Barrier",
+    "Part 1: Describe the Impact",
+    "Part 1: Match the Adjustment",
+    "Part 1: No Perfect Solution",
+    "Part 2: Choose Your Conditions",
+    "Part 2: How to Open",
+    "Part 2: Declarative Language",
+    "Part 3: Build Your Request",
+    "Part 4: How Much to Disclose",
+    "Part 4: Who to Approach",
+    "Part 5: Shared Responsibility",
+    "Part 5: Alternative or No",
+    "Part 6: Make It Stick"
+  ];
+
+  let cur = 0;
+
+  function changePage(dir) {
+    document.getElementById('p' + cur).classList.remove('active');
+    cur = Math.max(0, Math.min(PAGES - 1, cur + dir));
+    document.getElementById('p' + cur).classList.add('active');
+    sync();
+    const main = document.getElementById('main');
+    main.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function sync() {
+    const pct = Math.round((cur / (PAGES - 1)) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressBar').setAttribute('aria-valuenow', pct);
+    document.getElementById('pageName').textContent = PAGE_NAMES[cur];
+    document.getElementById('pageCount').textContent = 'Page ' + (cur + 1) + ' of ' + PAGES;
+    document.getElementById('navCount').textContent = (cur + 1) + ' / ' + PAGES;
+    document.getElementById('prevBtn').disabled = cur === 0;
+
+    const next = document.getElementById('nextBtn');
+    if (cur === PAGES - 1) {
+      next.textContent = '⬇ Save as PDF';
+      next.setAttribute('aria-label', 'Save worksheet as PDF');
+      next.onclick = () => window.print();
+      next.disabled = false;
+      next.style.background = 'var(--accent)';
+    } else {
+      next.textContent = 'Next →';
+      next.setAttribute('aria-label', 'Go to next page');
+      next.onclick = () => changePage(1);
+      next.disabled = false;
+      next.style.background = '';
+    }
+  }
+
+  // Initialise next button onclick
+  document.getElementById('nextBtn').onclick = () => changePage(1);
+
+  // Arrow key navigation (not when typing in inputs)
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && cur < PAGES - 1) changePage(1);
+    if (e.key === 'ArrowLeft' && cur > 0) changePage(-1);
+    if (e.key === 'p' && (e.ctrlKey || e.metaKey)) { /* let browser handle */ }
+  });
+
+  // ── Autosave / restore (so answers survive a refresh or closed tab) ──
+  const STORAGE_KEY = 'ndw-ask-for-adjustments-worksheet';
+
+  function saveProgress() {
+    const data = { page: cur, fields: {} };
+    document.querySelectorAll('main input, main textarea').forEach(el => {
+      if (!el.name && !el.id) return;
+      const key = el.name || el.id;
+      if (el.type === 'radio') {
+        if (el.checked) data.fields[key] = el.value;
+      } else if (el.type === 'checkbox') {
+        if (!data.fields[key]) data.fields[key] = [];
+        if (el.checked) data.fields[key].push(el.value);
+      } else {
+        data.fields[el.id || el.name] = el.value;
+      }
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function restoreProgress() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return; }
+    if (!data) return;
+
+    document.querySelectorAll('main input, main textarea').forEach(el => {
+      const key = el.name || el.id;
+      if (!key || !(key in data.fields)) return;
+      const val = data.fields[key];
+      if (el.type === 'radio') {
+        el.checked = (el.value === val);
+      } else if (el.type === 'checkbox') {
+        el.checked = Array.isArray(val) && val.includes(el.value);
+      } else {
+        el.value = val;
+      }
+    });
+
+    if (typeof data.page === 'number' && data.page >= 0 && data.page < PAGES) {
+      document.getElementById('p' + cur).classList.remove('active');
+      cur = data.page;
+      document.getElementById('p' + cur).classList.add('active');
+    }
+  }
+
+  document.addEventListener('input', saveProgress);
+  document.addEventListener('change', saveProgress);
+
+  restoreProgress();
+  sync();
+</script>
+
+<footer style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 24px;font-size:0.75rem;color:#777;border-top:1px solid #e8e4f0;background:#fff;z-index:99;">
+  &copy; <script>document.write(new Date().getFullYear())</script> <a href="https://community.neurodiversity.works" target="_blank" rel="noopener noreferrer" style="color:#5400FF;text-decoration:none;font-weight:600;">Neurodiversity Works</a>. All rights reserved.
+</footer>
+</body>
+</html>
